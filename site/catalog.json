@@ -1896,6 +1896,138 @@
             "https://dannydelott.github.io/3D-Printing/files/projects/cabinet-door-templates/designs/elliptical/crown-templates/revisions/r2/index.html?group=faces"
           ]
         ]
+      },
+      {
+        "id": "door-r9",
+        "group": "Cabinet",
+        "label": "Centered arches",
+        "revision": "R9",
+        "fabrication": "woodworking",
+        "status": "Geometry checked; construction details provisional",
+        "description": "Saved centered-arch study with narrower stiles, one continuous maple panel and a smaller stone knob. Retains the 3/4-inch front crown, flat backs and open-back beech case.",
+        "preview": "assets/cabinet-door-r9.png",
+        "previewModel": "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r9/f/cabinet-r9-preview.stl",
+        "datasheet": "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r9/index.html",
+        "readme": "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r9/README.md",
+        "source": [
+          "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r9/source/build_model.py"
+        ],
+        "dimensions": [
+          [
+            "Case + door W \u00d7 H \u00d7 D",
+            "457.2 \u00d7 685.8 \u00d7 171.45 mm \u00b7 18 \u00d7 27 \u00d7 6.75 in"
+          ],
+          [
+            "Front crown",
+            "19.05 mm \u00b7 0.75 in; flat back"
+          ],
+          [
+            "Stile width",
+            "38.1 mm \u00b7 1.5 in"
+          ],
+          [
+            "Rail heights",
+            "Top 38.1\u201357.15 mm / 1.5\u20132.25 in; bottom 57.15\u201376.2 mm / 2.25\u20133 in"
+          ],
+          [
+            "Panel",
+            "One continuous field; 0.6 mm maple veneer on each side"
+          ],
+          [
+            "Knob",
+            "25.4 mm / 1 in diameter; 12.7 mm / 0.5 in projection"
+          ],
+          [
+            "French cleat",
+            "76.2 mm / 3 in assembled height; 419.1 mm / 16.5 in wide"
+          ]
+        ],
+        "downloads": [
+          [
+            "Assembly 3MF",
+            "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r9/f/cabinet-r9.3mf"
+          ],
+          [
+            "Assembly STEP",
+            "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r9/f/cabinet-r9.step"
+          ]
+        ],
+        "notes": "Geometry checked. Frame joinery and custom knife hardware remain provisional. Earlier versions remain available in the interactive comparison.",
+        "print": "Full-size woodworking reference assemblies, not print layouts.",
+        "related": [
+          [
+            "Compare cabinet designs",
+            "https://dannydelott.github.io/3D-Printing/files/projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r9/index.html"
+          ]
+        ]
+      },
+      {
+        "id": "door-r10",
+        "group": "Cabinet",
+        "label": "Straight rails",
+        "revision": "R10",
+        "fabrication": "woodworking",
+        "status": "Geometry checked; construction details provisional",
+        "description": "Straight rails between full-height stiles, one continuous maple panel and a smaller stone knob. Retains the 3/4-inch front crown, flat backs and open-back beech case.",
+        "preview": "assets/cabinet-door-r10.png",
+        "previewModel": "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r10/f/cabinet-r10-preview.stl",
+        "datasheet": "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r10/index.html",
+        "readme": "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r10/README.md",
+        "source": [
+          "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r10/source/build_model.py"
+        ],
+        "dimensions": [
+          [
+            "Case + door W \u00d7 H \u00d7 D",
+            "457.2 \u00d7 685.8 \u00d7 171.45 mm \u00b7 18 \u00d7 27 \u00d7 6.75 in"
+          ],
+          [
+            "Front crown",
+            "19.05 mm \u00b7 0.75 in; flat back"
+          ],
+          [
+            "Stile width",
+            "38.1 mm \u00b7 1.5 in; full 685.8 mm / 27 in height"
+          ],
+          [
+            "Rail heights",
+            "Top 38.1 mm / 1.5 in; bottom 57.15 mm / 2.25 in"
+          ],
+          [
+            "Rail setback",
+            "3.175 mm / 0.125 in behind stiles; stile base 22.225 mm / 0.875 in"
+          ],
+          [
+            "Panel",
+            "One continuous field; 0.6 mm maple veneer on each side"
+          ],
+          [
+            "Knob",
+            "25.4 mm / 1 in diameter; 12.7 mm / 0.5 in projection"
+          ],
+          [
+            "French cleat",
+            "76.2 mm / 3 in assembled height; 419.1 mm / 16.5 in wide"
+          ]
+        ],
+        "downloads": [
+          [
+            "Assembly 3MF",
+            "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r10/f/cabinet-r10.3mf"
+          ],
+          [
+            "Assembly STEP",
+            "projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r10/f/cabinet-r10.step"
+          ]
+        ],
+        "notes": "Geometry checked. Frame joinery and custom knife hardware remain provisional. Earlier versions remain available in the interactive comparison.",
+        "print": "Full-size woodworking reference assemblies, not print layouts.",
+        "related": [
+          [
+            "Compare cabinet designs",
+            "https://dannydelott.github.io/3D-Printing/files/projects/cabinet-door-templates/designs/elliptical/assembly/revisions/r10/index.html"
+          ]
+        ]
       }
     ]
   },
