@@ -1,0 +1,159 @@
+{
+  "envelope_mm": [
+    457.2,
+    685.8,
+    157.16250010000994
+  ],
+  "part_count": 56,
+  "all_watertight": true,
+  "step_reimport_valid": true,
+  "intersections": [],
+  "tail_boards": "vertical sides",
+  "tails_per_corner": 3,
+  "slope": "1:6",
+  "interior_pin_narrow_mm": 11.1125,
+  "outside_half_pin_mm": 11.1125,
+  "reveals_mm": 1.5875,
+  "door_mm": [
+    257.17499999999995,
+    530.225
+  ],
+  "drawers": [
+    {
+      "name": "Left",
+      "front_mm": [
+        266.2,
+        94.75
+      ],
+      "clear_mm": [
+        247.14999999999998,
+        119.06250000000001,
+        85.225
+      ],
+      "center": 152.4,
+      "pull_y": 95.0,
+      "floor_y": 19.05
+    },
+    {
+      "name": "Right",
+      "front_mm": [
+        132.84999999999997,
+        94.75
+      ],
+      "clear_mm": [
+        113.79999999999997,
+        119.06250000000001,
+        85.225
+      ],
+      "center": 371.475,
+      "pull_y": 95.0,
+      "floor_y": 19.05
+    },
+    {
+      "name": "Right middle",
+      "front_mm": [
+        132.84999999999997,
+        94.75
+      ],
+      "clear_mm": [
+        113.79999999999997,
+        104.775,
+        85.225
+      ],
+      "center": 371.475,
+      "pull_y": 209.29999999999998,
+      "floor_y": 133.35
+    },
+    {
+      "name": "Right upper",
+      "front_mm": [
+        132.84999999999997,
+        94.75
+      ],
+      "clear_mm": [
+        113.79999999999997,
+        104.775,
+        85.225
+      ],
+      "center": 371.475,
+      "pull_y": 320.425,
+      "floor_y": 244.475
+    },
+    {
+      "name": "Right top",
+      "front_mm": [
+        132.84999999999997,
+        94.75
+      ],
+      "clear_mm": [
+        113.79999999999997,
+        104.775,
+        85.225
+      ],
+      "center": 371.475,
+      "pull_y": 431.55,
+      "floor_y": 355.6
+    }
+  ],
+  "cupboard_clear_width": 266.7,
+  "side_niche_clear_mm": [
+    133.34999999999997,
+    200.02499999999998,
+    133.35
+  ],
+  "divider_setback_from_door_mm": -1.5875,
+  "door_setback_from_case_mm": 1.5875,
+  "rail_setback_from_stiles_mm": 1.5875,
+  "panel_setback_from_rails_mm": 1.5875,
+  "case_depth_mm": 152.4,
+  "pull_projection_beyond_case_mm": 4.762499999999989,
+  "flag_back_wall_fixed": true,
+  "mount_lift_samples_mm": [
+    [
+      0,
+      0
+    ],
+    [
+      6.35,
+      0
+    ],
+    [
+      12.7,
+      0
+    ],
+    [
+      19.05,
+      0
+    ],
+    [
+      25.4,
+      0
+    ],
+    [
+      25.4,
+      25.4
+    ],
+    [
+      25.4,
+      50.8
+    ]
+  ],
+  "upper_niche_clear_depth_mm": 133.35,
+  "drawer_fit_clearance_mm": 0.25,
+  "drawer_boards_equal_height": true,
+  "drawer_joinery": "3 half-blind tails per corner, all 20 corners; 1:6; sides are tail boards",
+  "door_stop_lips": false,
+  "door_swing_sample_degrees": [
+    0,
+    5,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    100,
+    110
+  ],
+  "hardware": "Two provisional brass butt hinges and mortised 1/4-inch hinge strip. Sampled CAD swing checked; actual hardware dimensions, screws, strip fixing, bullet catch, wall fasteners and physical fitting remain unspecified"
+}
