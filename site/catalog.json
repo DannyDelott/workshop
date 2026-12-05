@@ -2032,8 +2032,8 @@
       {
         "id": "b1-workbench",
         "group": "Cabinet",
-        "label": "B1 schematic workbench",
-        "revision": "B1 \u00b7 butt hinges",
+        "label": "Bathroom cabinet",
+        "revision": "Butt hinges",
         "fabrication": "woodworking",
         "status": "Geometry checked; hardware provisional",
         "description": "Interactive beech and maple cabinet with a tall door, five drawers, one open cubby, a finished cut list and selectable opening proportions. Schematic and wood displays share the same dimensional model.",
