@@ -2100,6 +2100,82 @@
           ]
         ],
         "publicPage": "woodworking/cabinet/index.html"
+      },
+      {
+        "id": "cabinet-3-4",
+        "group": "Cabinet",
+        "label": "Bathroom cabinet \u00b7 3:4",
+        "revision": "18 \u00d7 24 \u00b7 matching case and cubby",
+        "fabrication": "woodworking",
+        "status": "Geometry checked; hardware provisional",
+        "description": "18\u2033 \u00d7 24\u2033 \u00d7 6\u2033 cabinet with a 5\u00bc\u2033 \u00d7 7\u2033 cubby repeating the whole case\u2019s 3:4 proportion. Continuous upright, five equal-height drawer openings, backed upper compartments, beech or maple panel, and finished cut list.",
+        "preview": "assets/cabinet-3-4.png",
+        "previewModel": "projects/cabinet-door-templates/designs/cabinet-3-4/models/arch-04-rail-12/cabinet.stl",
+        "datasheet": "projects/cabinet-door-templates/designs/cabinet-3-4/index.html",
+        "readme": "projects/cabinet-door-templates/designs/cabinet-3-4/README.md",
+        "source": [
+          "projects/cabinet-door-templates/designs/cabinet-3-4/source/build.py"
+        ],
+        "dimensions": [
+          [
+            "Case W \u00d7 H \u00d7 D",
+            "18\u2033 \u00d7 24\u2033 \u00d7 6\u2033 \u00b7 3:4 front proportion"
+          ],
+          [
+            "Case stock",
+            "\u00be\u2033"
+          ],
+          [
+            "Right drawer openings",
+            "5\u00bc\u2033 \u00d7 3 7/32\u2033; four equal openings"
+          ],
+          [
+            "Upper cubby",
+            "5\u00bc\u2033 \u00d7 7\u2033 \u00b7 3:4 \u00b7 7/24 of the case"
+          ],
+          [
+            "Saved door profile",
+            "\u00bd\u2033 arch rise; 1\u00bd\u2033 rail at ends"
+          ],
+          [
+            "Hinge strip",
+            "\u00bc\u2033; two provisional brass butt hinges"
+          ],
+          [
+            "Upper back",
+            "One piece behind upper cupboard and right cubby; lower cupboard open"
+          ],
+          [
+            "Cupboard shelf usable depth",
+            "3 15/16\u2033 ahead of rear relief"
+          ]
+        ],
+        "downloads": [
+          [
+            "Saved assembly \u00b7 3MF",
+            "projects/cabinet-door-templates/designs/cabinet-3-4/models/arch-04-rail-12/cabinet.3mf"
+          ],
+          [
+            "Saved assembly \u00b7 STEP",
+            "projects/cabinet-door-templates/designs/cabinet-3-4/models/arch-04-rail-12/cabinet.step"
+          ],
+          [
+            "CAD source",
+            "projects/cabinet-door-templates/designs/cabinet-3-4/source/cabinet-hinge-source.zip"
+          ]
+        ],
+        "notes": "Finished model dimensions; hardware and veneer stack need confirmation. Full-size woodworking reference, not a print layout.",
+        "related": [
+          [
+            "Open 18\u2033 \u00d7 24\u2033 schematic and cut list",
+            "https://dannydelott.github.io/workshop/woodworking/cabinet-3-4/"
+          ],
+          [
+            "Compare 18\u2033 \u00d7 27\u2033 cabinet",
+            "https://dannydelott.github.io/workshop/woodworking/cabinet/"
+          ]
+        ],
+        "publicPage": "woodworking/cabinet-3-4/index.html"
       }
     ]
   },

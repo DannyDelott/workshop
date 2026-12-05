@@ -284,10 +284,14 @@ class PublishingTests(unittest.TestCase):
         view = next(v for v in build.project_views(cabinet) if v.get('publicPage'))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            for featured in build.project_views(cabinet):
+                if not featured.get('publicPage'):
+                    continue
+                source = root / build.artifact(featured['datasheet'])
+                source.parent.mkdir(parents=True)
+                source.write_text('<html><head></head><body><script src="app.js"></script></body></html>')
+                (source.parent / 'app.js').touch()
             source = root / build.artifact(view['datasheet'])
-            source.parent.mkdir(parents=True)
-            source.write_text('<html><head></head><body><script src="app.js"></script></body></html>')
-            (source.parent / 'app.js').touch()
             with patch.object(build, 'OUT', root):
                 build.public_pages([cabinet])
             page = root / view['publicPage']
