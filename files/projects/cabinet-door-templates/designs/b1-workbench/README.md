@@ -11,3 +11,5 @@ Parts and cutting-list layout informed by Christopher Schwarz: https://blog.lost
 Earlier design revisions remain available in the project library. Three.js is vendored with its MIT license in the earlier R10 assembly directory.
 
 Wood view panel choices: beech and the previous quilted-maple face. `?style=wood&panel=beech` opens the plain option; `panel=maple` restores the earlier face. Panel envelope and joinery stay the same; confirm veneer thickness before sizing the core.
+
+The one-piece wall-fixed upper back extends to both upper shelves, concealing the cleat edge in the cupboard and right niche. The lower cupboard remains open-backed. The ½″ cupboard shelf and divider have open rear reliefs for the same 1″ lift-off path. Back material remains assumed ¾″ beech-faced structural plywood; wall fasteners and load capacity are not specified.

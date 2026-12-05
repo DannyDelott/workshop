@@ -82,23 +82,33 @@ p['flag_back_thickness']=S;p['flag_side_clearance']=.79375;p['mount_lift_clearan
 p['flag_divider_overlap']=3.175
 p['flag_drop_width']=W-S-(DX+S)+p['flag_divider_overlap']-p['flag_side_clearance']
 p['flag_back_front_z']=S;p['upper_niche_clear_depth']=D-S
-p['flag_mount']='Wall-fixed flag back, separate straight cabinet cleat'
+p['flag_mount']='Wall-fixed stepped upper back, separate straight cabinet cleat'
+p['cupboard_back_floor']=419.1
+p['cupboard_back_width']=DX-S+p['flag_divider_overlap']-p['flag_side_clearance']
+p['cupboard_shelf_usable_depth']=D-31.75-(S+1.5875)
 def cleat_shape(pts):
  wire=cq.Wire.makePolygon([cq.Vector(S,y,z) for y,z in pts],close=True)
  return cq.Solid.extrudeLinear(wire,[],cq.Vector(W-2*S,0,0))
 cabinet_cleat=cleat_shape([(C,0),(H-S,0),(H-S,S),(C+S,S)])
 wall_cleat=cleat_shape([(band_bottom,0),(C,0),(C+S,S),(band_bottom,S)])
 flag_drop=box(DX+S-p['flag_divider_overlap'],p['right_niche_floor'],0,p['flag_drop_width'],band_bottom+6.35-p['right_niche_floor'],S)
-wall_flag=wall_cleat.fuse(flag_drop).clean()
+cupboard_drop=box(S+p['flag_side_clearance'],p['cupboard_back_floor'],0,p['cupboard_back_width'],band_bottom+6.35-p['cupboard_back_floor'],S)
+wall_flag=wall_cleat.fuse(flag_drop).fuse(cupboard_drop).clean()
 assert wall_flag.isValid() and len(wall_flag.Solids())==1
 add('Cabinet straight French cleat',cabinet_cleat,'x',group='cleat',note='Cabinet-fixed straight cleat, 45-degree bevel; part of 3-inch assembled top band. Fastening to case not yet detailed.')
-add('Wall-mounted flag back and cleat',wall_flag,'x',group='wallFlag',note='One assumed 3/4-inch beech-faced structural plywood blank: full-width beveled top band plus upper-right drop. Wall-fastened; not captured in cabinet grooves. Screw pattern and wall anchors await wall construction and load.')
+add('Wall-mounted flag back and cleat',wall_flag,'x',group='wallFlag',note='One assumed 3/4-inch beech-faced structural plywood blank: full-width beveled top band plus drops to the upper-right shelf and upper cupboard shelf. Wall-fastened; not captured in cabinet grooves. Screw pattern and wall anchors await wall construction and load.')
 # Relieve the divider behind the band for a full 1-inch lift-off path.
 divider=divider.cut(box(DX,band_bottom-p['mount_lift_clearance'],0,S,H-S-(band_bottom-p['mount_lift_clearance']),S+1.5875))
 # Open rear relief in the niche shelf lets it rise past the stationary flag drop.
 # No four-sided grooves capture this wall-fixed component.
 divider=divider.cut(box(DX+S-p['flag_divider_overlap'],p['right_niche_floor']-p['mount_lift_clearance'],0,p['flag_divider_overlap'],H-S-(p['right_niche_floor']-p['mount_lift_clearance']),S+1.5875))
 side_shelf=side_shelf.cut(box(DX+S-p['flag_divider_overlap'],p['right_niche_floor']-UPPER_HT,0,W-S-(DX+S)+p['flag_divider_overlap'],UPPER_HT,S+1.5875))
+# Left drop uses the same open rear relief as the right; retain the central web.
+divider=divider.cut(box(DX,p['cupboard_back_floor']-p['mount_lift_clearance'],0,p['flag_divider_overlap'],H-S-(p['cupboard_back_floor']-p['mount_lift_clearance']),S+1.5875))
+short=short.cut(box(S,406.4,0,DX-S+p['flag_divider_overlap'],12.7,S+1.5875))
+# The back covers the upper compartment to the shelf, with the lower cupboard open.
+assert abs(wall_flag.intersect(cupboard_drop).Volume()-cupboard_drop.Volume())<1e-4
+assert wall_flag.intersect(box(S,133.35,0,DX-S,406.4-133.35,S)).Volume()<1e-4
 for name,shape,grain in [('Left tail board',left,'y'),('Right tail board',right,'y'),('Bottom pin board',horiz[0],'x'),('Top pin board',horiz[1],'x'),('Left drawer blade',web_left,'x'),('Right drawer blade',web_right,'x'),('Right middle drawer blade',right_middle_web,'x'),('Right upper drawer blade',right_upper_web,'x'),('Continuous center divider',divider,'y'),('Cupboard shelf',short,'x'),('Open niche shelf',side_shelf,'x')]:add(name,shape,grain,note='Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush')
 # Single inset maple door: full-length stiles, recessed rails, fitted tenons.
 x=S+p['hinge_strip_thickness']+R;y=B+R;dw=DX-S-p['hinge_strip_thickness']-2*R;dh=H-S-B-2*R;F=p['door_frame_width'];z=p['door_back_z'];T=p['stock'];rt=p['rail_thickness'];bottom_h=38.1;top_h=round(args.rail_eighths*3.175,3)
@@ -227,5 +237,9 @@ with zipfile.ZipFile(OUT/'cabinet.3mf','w',zipfile.ZIP_DEFLATED) as out:
  out.writestr('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>');out.writestr('_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>');out.writestr('3D/3dmodel.model',ET.tostring(root,encoding='utf-8',xml_declaration=True))
 assert cq.importers.importStep(str(OUT/'cabinet.step')).val().isValid()
 bb=exact_bounds(compound);assert all(abs(a-b)<1e-4 for a,b in zip([bb.xlen,bb.ylen,bb.zlen],[W,H,p['overall_depth']]))
-v=dict(envelope_mm=[bb.xlen,bb.ylen,bb.zlen],part_count=len(parts),all_watertight=True,step_reimport_valid=True,intersections=collisions,tail_boards='vertical sides',tails_per_corner=3,slope='1:6',interior_pin_narrow_mm=pin,outside_half_pin_mm=old_pin/2,reveals_mm=R,door_mm=[dw,dh],drawers=drawers,cupboard_clear_width=DX-S,side_niche_clear_mm=[W-S-DX-S,H-S-p['right_niche_floor'],D-S],divider_setback_from_door_mm=p['divider_setback_from_door'],door_setback_from_case_mm=p['depth_step'],rail_setback_from_stiles_mm=p['depth_step'],panel_setback_from_rails_mm=p['depth_step'],case_depth_mm=D,pull_projection_beyond_case_mm=p['overall_depth']-D,flag_back_wall_fixed=True,mount_lift_samples_mm=mount_checks,upper_niche_clear_depth_mm=p['upper_niche_clear_depth'],drawer_fit_clearance_mm=FIT,drawer_boards_equal_height=True,drawer_joinery='3 half-blind tails per corner, all 20 corners; 1:6; sides are tail boards',door_stop_lips=False,door_swing_sample_degrees=swing_samples,hardware='Two provisional brass butt hinges and mortised 1/4-inch hinge strip. Sampled CAD swing checked; actual hardware dimensions, screws, strip fixing, bullet catch, wall fasteners and physical fitting remain unspecified')
+v=dict(envelope_mm=[bb.xlen,bb.ylen,bb.zlen],part_count=len(parts),all_watertight=True,step_reimport_valid=True,intersections=collisions,tail_boards='vertical sides',tails_per_corner=3,slope='1:6',interior_pin_narrow_mm=pin,outside_half_pin_mm=old_pin/2,reveals_mm=R,door_mm=[dw,dh],drawers=drawers,cupboard_clear_width=DX-S,side_niche_clear_mm=[W-S-DX-S,H-S-p['right_niche_floor'],D-S],divider_setback_from_door_mm=p['divider_setback_from_door'],door_setback_from_case_mm=p['depth_step'],rail_setback_from_stiles_mm=p['depth_step'],panel_setback_from_rails_mm=p['depth_step'],case_depth_mm=D,pull_projection_beyond_case_mm=p['overall_depth']-D,flag_back_wall_fixed=True,mount_lift_samples_mm=mount_checks,upper_niche_clear_depth_mm=p['upper_niche_clear_depth'],upper_cupboard_backed=True,lower_cupboard_open=True,cupboard_shelf_usable_depth_mm=p['cupboard_shelf_usable_depth'],drawer_fit_clearance_mm=FIT,drawer_boards_equal_height=True,drawer_joinery='3 half-blind tails per corner, all 20 corners; 1:6; sides are tail boards',door_stop_lips=False,door_swing_sample_degrees=swing_samples,hardware='Two provisional brass butt hinges and mortised 1/4-inch hinge strip. Sampled CAD swing checked; actual hardware dimensions, screws, strip fixing, bullet catch, wall fasteners and physical fitting remain unspecified')
 (OUT/'model-data.js').write_text('export const MODEL = '+json.dumps(dict(parameters=p,parts=meshes,validation=v,cuts=cuts),separators=(',',':'))+';\n');(OUT/'validation.json').write_text(json.dumps(v,indent=2));(OUT/'components.json').write_text(json.dumps(cuts,indent=2));(OUT/'parameters.json').write_text(json.dumps(p,indent=2));print(json.dumps(v,indent=2))
+
+if args.eighths==4 and args.rail_eighths==12:
+ (ROOT/"models/base.js").write_bytes((OUT/"model-data.js").read_bytes())
+ (ROOT/"models/base-parameters.json").write_bytes((OUT/"parameters.json").read_bytes())

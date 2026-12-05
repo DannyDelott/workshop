@@ -139,6 +139,9 @@
     ]
   ],
   "upper_niche_clear_depth_mm": 133.35,
+  "upper_cupboard_backed": true,
+  "lower_cupboard_open": true,
+  "cupboard_shelf_usable_depth_mm": 100.0125,
   "drawer_fit_clearance_mm": 0.25,
   "drawer_boards_equal_height": true,
   "drawer_joinery": "3 half-blind tails per corner, all 20 corners; 1:6; sides are tail boards",
