@@ -9,4 +9,4 @@
 
 .view-toolbar{flex-wrap:wrap}.schematic #view{filter:grayscale(1)}.schematic .stage{background:#fff}.schematic #openingView{background:#fff}.schematic .opening-drawing{filter:grayscale(1)}.schematic .opening-cell{fill:#fff;stroke:#555}.schematic .opening-cell.active,.schematic .opening-cell:hover{fill:#e7e7e7}.schematic .opening-drawing svg>rect:first-of-type{fill:#ededed;stroke:#555}.schematic .stage-bottom span{background:#fffffff0;color:#333}
 
-.panel-options{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px 13px;border-top:1px solid var(--line);background:var(--surface);font-size:12px}.panel-options label{display:flex;align-items:center;gap:8px}.panel-options span{font-size:11px;color:var(--muted)}@media print{.panel-options{display:none!important}}
+.panel-options{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px 13px;border-top:1px solid var(--line);background:var(--surface);font-size:12px}.panel-options label{display:flex;align-items:center;gap:8px}@media print{.panel-options{display:none!important}}

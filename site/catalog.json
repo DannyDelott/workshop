@@ -2036,7 +2036,7 @@
         "revision": "Butt hinges",
         "fabrication": "woodworking",
         "status": "Geometry checked; hardware provisional",
-        "description": "Interactive European-beech cabinet with a tall door, five drawers, one open cubby, a finished cut list and opening proportions. Compare beech, a curly-maple leaf accent, and the previous quilted-maple panel in wood view; schematic uses the same dimensional model.",
+        "description": "Interactive European-beech cabinet with a tall door, five drawers, one open cubby, a finished cut list and opening proportions. Compare beech and the previous quilted-maple panel in wood view; schematic uses the same dimensional model.",
         "preview": "assets/cabinet-b1-workbench.png",
         "previewModel": "projects/cabinet-door-templates/designs/b1-workbench/models/arch-04-rail-12/cabinet.stl",
         "datasheet": "projects/cabinet-door-templates/designs/b1-workbench/index.html",
@@ -2084,7 +2084,7 @@
             "projects/cabinet-door-templates/designs/b1-workbench/source/cabinet-hinge-source.zip"
           ]
         ],
-        "notes": "Finished model dimensions; hardware and veneer stack need confirmation. Maple-leaf accent is a visual layout only, not included in CAD downloads. Full-size woodworking reference, not a print layout.",
+        "notes": "Finished model dimensions; hardware and veneer stack need confirmation. Full-size woodworking reference, not a print layout.",
         "related": [
           [
             "Open interactive schematic and cut list",

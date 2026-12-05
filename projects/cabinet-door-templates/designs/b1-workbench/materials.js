@@ -17,8 +17,8 @@ export function wood(axis,index=0,species='wood'){
  return mix(mix(timberHash(i),timberHash(i+vec2(1,0)),f.x),mix(timberHash(i+vec2(0,1)),timberHash(i+vec2(1,1)),f.x),f.y);}
  `+s.fragmentShader;
  s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
- float isMaple=timberMaple*step(1.5,panelChoice);
- float isBeech=max(timberBeech,timberMaple*(1.0-step(1.5,panelChoice)));
+ float isMaple=timberMaple*step(.5,panelChoice);
+ float isBeech=max(timberBeech,timberMaple*(1.0-step(.5,panelChoice)));
  vec3 a=abs(vTimberNormal); float across=grainAxis<0.5?vTimberPos.y:vTimberPos.x;
  float along=grainAxis<0.5?vTimberPos.x:vTimberPos.y;
  if(a.x>0.7 && grainAxis>0.5) across=vTimberPos.z;
@@ -72,18 +72,7 @@ export function wood(axis,index=0,species='wood'){
  vec2 beechUV=vec2(.02+.36*strip,along/764.54+grainSeed*.009);
  vec3 beechColor=texture2D(beechMap,beechUV).rgb*vec3(.73244324,.46000360,.10876189);
  diffuseColor.rgb=mix(diffuseColor.rgb,beechColor*.76,isBeech*(1.0-endness));
- // Flush marquetry study: one 3 by 3/4 inch tapered leaf, on the front only.
- // Object coordinates keep the accent attached during opening and explosion.
- vec2 leaf=vTimberPos.xy-vec2(196.85,320.675);
- leaf=mat2(.978148,-.207912,.207912,.978148)*leaf;
- float t=clamp(leaf.y/76.2+.5,0.0,1.0);
- float leafWidth=9.525*pow(max(0.0,sin(t*3.14159265)),.85);
- float leafEdge=max(abs(leaf.x+3.0*sin(t*3.14159265))-leafWidth,abs(leaf.y)-38.1);
- float aa=max(fwidth(leafEdge),.08);
- float mask=(1.0-smoothstep(-aa,aa,leafEdge))*step(.8,vTimberNormal.z);
- mask*=timberMaple*step(.5,panelChoice)*(1.0-step(1.5,panelChoice));
- vec3 curlyMaple=vec3(.687,.552,.366)*mapleTone;
- diffuseColor.rgb=mix(diffuseColor.rgb,curlyMaple,mask);
+
  `);};mat.customProgramCacheKey=()=>`timber-${species}-${axis}-${index}-${panelFigure}`;return mat;
 }
 export function tigerEye(){
