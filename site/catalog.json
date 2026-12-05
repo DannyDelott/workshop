@@ -2033,7 +2033,7 @@
         "id": "b1-workbench",
         "group": "Cabinet",
         "label": "Bathroom cabinet",
-        "revision": "Butt hinges \u00b7 backed upper compartments",
+        "revision": "Full-width drawer blade \u00b7 split divider",
         "fabrication": "woodworking",
         "status": "Geometry checked; hardware provisional",
         "description": "Interactive European-beech cabinet with a tall door, five drawers, one open cubby, a finished cut list and opening proportions. Compare beech and the previous quilted-maple panel in wood view; schematic uses the same dimensional model.",
@@ -2076,6 +2076,14 @@
           [
             "Cupboard shelf usable depth",
             "3 15/16\u2033 ahead of rear relief"
+          ],
+          [
+            "Bottom drawer horizontal",
+            "\u00be\u2033 stock, continuous across the case"
+          ],
+          [
+            "Center divider joint",
+            "Split upper / lower; 3/16\u2033 blade housings leave a \u215c\u2033 web"
           ]
         ],
         "downloads": [
