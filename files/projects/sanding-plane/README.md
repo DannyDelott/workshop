@@ -2,7 +2,7 @@
 
 Three printed parts: the integral Stanley tote/carrier, a tapered screw knob, and an interchangeable profile shoe. **The tapered coupon passed Danny's physical test with no shifting reported. The full-size shoe and knob now use that same seat.** The carrier is unchanged.
 
-[View assembly, parts and fit coupon](https://dannydelott.github.io/3D-Printing/projects/sanding-plane/)
+[View assembly, parts and fit coupon](https://dannydelott.github.io/workshop/projects/sanding-plane/)
 
 ## Connection and dimensions
 
@@ -28,7 +28,7 @@ The original Magnate working curve and width are preserved, with a 9 mm minimum 
 
 ## Downloads and printing
 
-**Complete build plate:** [Bambu Studio project](print-checks/profile-jig-final-print-plate-supports/profile-jig-final-print-plate-configured.3mf) · [Assembled preview](https://dannydelott.github.io/3D-Printing/projects/sanding-plane/) · [STL](models/profile-jig-final-print-plate.stl) · [Geometry 3MF](models/profile-jig-final-print-plate.3mf).
+**Complete build plate:** [Bambu Studio project](print-checks/profile-jig-final-print-plate-supports/profile-jig-final-print-plate-configured.3mf) · [Assembled preview](https://dannydelott.github.io/workshop/projects/sanding-plane/) · [STL](models/profile-jig-final-print-plate.stl) · [Geometry 3MF](models/profile-jig-final-print-plate.3mf).
 
 All three full-size parts are oriented and arranged on one 256 × 256 mm P1S plate, with 8 mm object gaps. The carrier is side-down with supports enabled; the shoe is rail-down/profile-up and the knob crown-down, both with supports disabled. The Bambu project retains three separate objects, one PLA filament, textured PEI, 0.20 mm layers, five walls, 15% infill and printing by layer. **Combined slice: 161.74 g / 3 h 44 min, no warnings.** Generated support extrusion was checked to stay around the carrier. The STL and geometry 3MF do not include printer/support settings; use the Bambu project for the configured build.
 
@@ -79,7 +79,7 @@ Imported from the completed profile-up sander worktree. The original full carrie
 
 ## 1/8-inch roundover shoe · R3
 
-[Full shoe and downloads](https://dannydelott.github.io/3D-Printing/projects/sanding-plane/roundover-1-8/) · [Fit coupon](https://dannydelott.github.io/3D-Printing/projects/sanding-plane/roundover-1-8-coupon/) · [Dimensioned datasheet](roundover-1-8/datasheet.html)
+[Full shoe and downloads](https://dannydelott.github.io/workshop/projects/sanding-plane/roundover-1-8/) · [Fit coupon](https://dannydelott.github.io/workshop/projects/sanding-plane/roundover-1-8-coupon/) · [Dimensioned datasheet](roundover-1-8/datasheet.html)
 
 R3 adds a cushion allowance while keeping the centered 1/8-inch roundover and 45° sanding position. It retains the **2.5 mm shoulders flared outward 3° per side** (96° opening). The body beyond the shoulders retreats toward the carrier so it clears the adjoining board faces. The dovetail, tapered lock, shoe length and carrier/knob compatibility are unchanged.
 
@@ -124,7 +124,7 @@ Print just the selected full-size profile when reusing an existing plane, or dow
 
 ## Shoe-storage detent coupon · R1
 
-[Coupon and downloads](https://dannydelott.github.io/3D-Printing/projects/sanding-plane/storage-detent-coupon/) · [Dimensioned datasheet](storage-detent/datasheet.html)
+[Coupon and downloads](https://dannydelott.github.io/workshop/projects/sanding-plane/storage-detent-coupon/) · [Dimensioned datasheet](storage-detent/datasheet.html)
 
 A single-piece PLA coupon tests a rounded detent against the existing full-size shoe's tapered locking pocket. Slide it onto the rear end of a fingernail or R3 roundover shoe until it seats; hold the coupon and pull the shoe along the rail to release it. Reuse an existing shoe. This connection requires the current 8 mm mouth / 2 mm floor / 3 mm deep / 90° pocket as well as the dovetail. It does not provide rail-only compatibility.
 
