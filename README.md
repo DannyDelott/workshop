@@ -1,6 +1,8 @@
-# 3D Printing
+# Workshop
 
-A home base for printable models, slicer projects, experiments, and notes.
+Woodworking, 3D printing, tools, and project files.
+
+[Project library](https://dannydelott.github.io/workshop/) · [Woodworking](https://dannydelott.github.io/workshop/woodworking/) · [Cabinet schematic & cut list](https://dannydelott.github.io/workshop/woodworking/cabinet/)
 
 The [static model library](site/README.md) provides searchable project pages, interactive previews, specifications, and downloads. Build it with `python3 site/build/build.py`; publish accepted updates with `python3 site/build/publish.py`.
 

@@ -278,6 +278,31 @@ class PublishingTests(unittest.TestCase):
             with patch.object(build, 'OUT', root):
                 build.check_links()
 
+    def test_public_route_keeps_assets_and_links_under_the_source_base(self):
+        projects = json.loads((build.SITE / 'catalog.json').read_text())
+        cabinet = next(p for p in projects if p['slug'] == 'cabinet-door-templates')
+        view = next(v for v in build.project_views(cabinet) if v.get('publicPage'))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / build.artifact(view['datasheet'])
+            source.parent.mkdir(parents=True)
+            source.write_text('<html><head></head><body><script src="app.js"></script></body></html>')
+            (source.parent / 'app.js').touch()
+            with patch.object(build, 'OUT', root):
+                build.public_pages([cabinet])
+            page = root / view['publicPage']
+            parser = build.Links()
+            parser.feed(page.read_text())
+            self.assertEqual((page.parent / parser.base).resolve(), source.parent.resolve())
+            self.assertIn('cabinet/index.html', (root / 'woodworking/index.html').read_text())
+            # The directory page uses regular library assets; isolate the route check.
+            (root / 'woodworking/index.html').unlink()
+            with patch.object(build, 'OUT', root):
+                build.check_links()
+                (source.parent / 'app.js').unlink()
+                with self.assertRaisesRegex(ValueError, 'app.js'):
+                    build.check_links()
+
     def test_missing_model_prevents_publication(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

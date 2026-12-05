@@ -130,3 +130,14 @@ Links below Prints retain the existing fingernail combined build plate and assem
 To add another shoe, add its component and coupon views, then add an entry to `assemblyShoes` in `site/catalog.json`. Supply the shoe view `id`, matching profile-only `coupon` view ID, user-facing `label`, STEP `source` in assembly coordinates, and `assembly` / `exploded` pairs of `model` STL and `preview` PNG paths. Cards use the shoe component's preview image. Set an optional `plate` view only when a matching combined print plate exists. Only full compatible shoes belong in this list.
 
 Run `projects/sanding-plane/source/build_assembly_previews.py` using the CAD Python to derive previews from the approved carrier/knob assembly and the new shoe STEP. It preserves the fixed parts, verifies seating and collisions, and records source/output hashes in `validation-assembly-previews.json`. The existing Magnate previews remain unchanged. Generate the new PNGs with the shared thumbnail renderer; `previews.py` includes assembly variants. The site build validates selector paths, and the publication tests reject stale derived previews. These meshes are for viewing; print downloads remain the original configured projects.
+
+## Public routes
+
+The library is hosted at https://dannydelott.github.io/workshop/.
+`/woodworking/` lists woodworking projects, including the cabinet at
+`/woodworking/cabinet/`. A catalog view's `publicPage` exposes its existing
+interactive datasheet at a stable route. The generated page uses a relative
+HTML base so its scripts, models, and downloads retain their original paths;
+settings stay on the clean URL. Earlier artifact paths remain available under
+the new `/workshop/` prefix. GitHub does not redirect the old `/3D-Printing/`
+Pages prefix after the repository rename.

@@ -55,22 +55,21 @@ def frame(page, title, body, description):
 </div></body></html>'''
 
 
-def index(projects):
-    page = 'index.html'
+def index(projects, page='index.html', title='Projects'):
     filters = ''.join(f'<button type="button" data-category="{escape(c)}" aria-pressed="{str(i == 0).lower()}">{escape(c)}</button>' for i, c in enumerate(['All projects'] + sorted({p['category'] for p in projects})))
     rows = ''
     for p in projects:
         text = escape(' '.join([p['title'], p['description'], p['category'], p['revision']]).lower(), quote=True)
-        rows += f'''<a href="{href(page, 'projects/' + p['slug'] + '/index.html')}" class="project-row" data-category="{escape(p['category'])}" data-search="{text}">
+        rows += f'''<a href="{href(page, p.get('publicPage') or 'projects/' + p['slug'] + '/index.html')}" class="project-row" data-category="{escape(p['category'])}" data-search="{text}">
 <img src="{href(page, p['preview'])}" alt="" loading="lazy" width="90" height="70"><h2>{escape(p['title'])}</h2>
 <span class="row-category">{escape(p['category'])}</span>{icon('arrow')}</a>'''
-    body = f'''<section class="index-intro"><h1>Projects</h1><div class="directory-meta"><p>{len(projects)} projects</p><a href="https://github.com/DannyDelott/3D-Printing" target="_blank" rel="noreferrer">GitHub {icon('external')}</a></div></section>
+    body = f'''<section class="index-intro"><h1>{escape(title)}</h1><div class="directory-meta"><p>{len(projects)} projects</p><a href="{href(page, 'index.html')}">All projects</a><a href="{href(page, 'woodworking/index.html')}">Woodworking</a><a href="https://github.com/DannyDelott/workshop" target="_blank" rel="noreferrer">GitHub {icon('external')}</a></div></section>
 <div class="toolbar" id="filters" hidden><div class="filters" aria-label="Project categories">{filters}</div><label class="search">{icon('search')}<input id="search" type="search" aria-label="Search projects" placeholder="Find a project…"></label></div>
 <div class="table-head" aria-hidden="true"><span>Model</span><span>Project</span><span class="row-category">Category</span><span></span></div>
 <div id="results">{rows}</div><p id="empty" class="empty" hidden>No projects match. Try another name or category. <button id="clear-search" class="secondary">Clear filters</button></p>
 
 '''
-    return frame(page, '3D printing projects', body, '3D printing projects, dimensions, print notes, and downloadable files.')
+    return frame(page, title + ' · Workshop', body, 'Woodworking and 3D printing projects, dimensions, plans, and downloadable files.')
 
 
 def file_link(page, name, path):
@@ -251,7 +250,7 @@ def project_page(p, published):
         archive = f'''<section class="file-archive" id="files"><h2>Project files & revisions</h2>
 {f'<details><summary>Original datasheets <span>{len(datasheets)}</span></summary><ul class="sheet-list">{sheet_links}</ul></details>' if datasheets else ''}
 {f'<details><summary>Additional model files <span>{len(extras)}</span></summary><div class="download-list">{extra_links}</div></details>' if extras else ''}</section>'''
-    legacy = f'<a href="{href(page, artifact(p["datasheet"]))}">Original design library {icon("external")}</a>' if p.get('datasheet') else ''
+    legacy = f'<a href="{href(page, p.get("publicPage") or artifact(p["datasheet"]))}">Original design library {icon("external")}</a>' if p.get('datasheet') else ''
     description = assembly_description(p, page) if p.get('assemblyMode') else f'<section class="notes" id="description"><h2>About this print</h2><p>{escape(p["description"])}</p><ul>{related}</ul></section>'
     context = ''
     if p.get('assemblyShoes'):
@@ -271,7 +270,7 @@ def project_page(p, published):
         layout = '–'.join(str(count) for count in json.loads((ROOT/p['faceGroups']).read_text())['rows'])
         context = f'<h2 class="assembly-title">Mock assembly · {layout}</h2>'
         description = (f'<section class="inspect-panel" data-assembly-inspector hidden><div class="inspect-controls"><select aria-label="Identify a part"></select><label><input type="checkbox" data-hide-drawers> Reveal connectors</label></div><div class="inspect-result" aria-live="polite"><strong data-picked-name></strong><p data-picked-use></p><a data-picked-link hidden></a></div></section><p class="assembly-key"><span><i></i>Cardboard cores</span><span><i></i>Drawers</span><span><i></i>Connectors</span><span><i></i>Wall mounts</span></p>'
-                       f'<p>{escape(p["description"])}</p><p><a href="{href(page, artifact(p["datasheet"]))}">Print orientation &amp; eight-row mounting diagram →</a></p>')
+                       f'<p>{escape(p["description"])}</p><p><a href="{href(page, p.get("publicPage") or artifact(p["datasheet"]))}">Print orientation &amp; eight-row mounting diagram →</a></p>')
         isolated = '<section class="part-preview" data-part-preview hidden><div class="part-preview-head"><h2><small>Isolated part</small><span data-isolated-name></span></h2><button type="button" data-part-close aria-label="Clear part selection">×</button></div><canvas tabindex="0" aria-label="Isolated selected part. Drag to rotate and scroll to zoom."></canvas><div class="part-preview-tools"><span>Drag to rotate · Scroll to zoom</span><button type="button" data-part-reset>Reset</button></div></section>'
         starter_links = ''.join(file_link(page, label, path) for label, path in p['downloads'])
         information = (isolated + f'<section class="starter-action"><h2>Print your first cell</h2><p>Print the tray, round front and four feet. Slide the front down the tray rails until it clicks, then install the feet and drawer in a bare core.</p><div class="download-list starter-download">{starter_links}</div></section>'
@@ -315,6 +314,7 @@ def inventory(projects):
 
 def validate_catalog(projects):
     seen = set()
+    public_pages = set()
     for p in projects:
         slug = p['slug']
         if slug in seen or not slug or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in slug):
@@ -324,6 +324,11 @@ def validate_catalog(projects):
         if len(view_ids) != len(set(view_ids)) or any(not name or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in name) for name in view_ids):
             raise ValueError(f'{slug}: invalid or duplicate model view id')
         for item in project_views(p):
+            if item.get('publicPage'):
+                page = item['publicPage']
+                if not page.startswith('woodworking/') or not page.endswith('/index.html') or any(part in ('', '.', '..') for part in page.split('/')) or page in public_pages or not item.get('datasheet'):
+                    raise ValueError(f'Invalid or duplicate public page: {page}')
+                public_pages.add(page)
             paths = [p['preview'], item['root'], item['readme'], item['preview'], item['previewModel'], *item['source'], *(path for _, path in item['downloads'])]
             if item.get('assemblyMode'):
                 shoes = p.get('assemblyShoes', [])
@@ -349,9 +354,13 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.paths = []
+        self.base = ''
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'base':
+            self.base = attrs.get('href', '')
+            return
         for key in ('href', 'src', 'data-model', 'data-poster', 'data-details', 'data-destination', 'data-assembled-model', 'data-assembled-poster', 'data-exploded-model', 'data-exploded-poster'):
             if key in attrs:
                 self.paths.append(attrs[key])
@@ -362,15 +371,40 @@ def check_links():
     for page in OUT.rglob('*.html'):
         parser = Links()
         parser.feed(page.read_text())
+        base = (page.parent / unquote(parser.base)).resolve() if parser.base else page.parent.resolve()
+        if not base.is_relative_to(OUT.resolve()) or not base.is_dir():
+            errors.append(f'{page.relative_to(OUT)} -> invalid base {parser.base}')
         for value in parser.paths:
             url = urlsplit(value)
             if url.scheme or url.netloc or not url.path:
                 continue
-            target = (page.parent / unquote(url.path)).resolve()
+            target = (base / unquote(url.path)).resolve()
             if not target.is_relative_to(OUT.resolve()) or not target.exists():
                 errors.append(f'{page.relative_to(OUT)} -> {value}')
     if errors:
         raise ValueError('Broken site links:\n' + '\n'.join(errors))
+
+
+def public_pages(projects):
+    """Expose existing interactive datasheets at stable routes without moving their assets."""
+    woodworking = []
+    for project in projects:
+        featured = [view for view in project_views(project) if view.get('publicPage')]
+        for view in featured:
+            page = view['publicPage']
+            source = artifact(view['datasheet'])
+            base = href(page, posixpath.dirname(source)) + '/'
+            html = (OUT / source).read_text()
+            html = html.replace('<head>', f'<head><base href="{escape(base, quote=True)}">', 1)
+            target = OUT / page
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(html)
+            woodworking.append(view | {'title': view['label']})
+        if not featured and project['category'] == 'Woodworking':
+            woodworking.append(project)
+    target = OUT / 'woodworking/index.html'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(index(woodworking, 'woodworking/index.html', 'Woodworking'))
 
 
 def build():
@@ -393,6 +427,7 @@ def build():
             target = OUT / project_path(view)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(project_page(view, published))
+    public_pages(projects)
     (OUT / '.nojekyll').touch()
     (OUT / 'publication.json').write_text(json.dumps({'projects': len(projects), 'files': published}, indent=2) + '\n')
     check_links()
