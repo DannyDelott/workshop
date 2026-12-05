@@ -1,4 +1,4 @@
-# B1 cabinet workbench
+# Bathroom cabinet workbench
 
 18″ × 27″ × 6″ case, beech frame and maple panel. Interactive schematic and wood styles, door/drawer motion, exploded joinery views, opening proportions, and grouped finished cut list.
 
