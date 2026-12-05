@@ -6,16 +6,19 @@ const beechTexture=loader.load('../elliptical/assembly/revisions/r10/textures/be
 for(const t of [quiltTexture,beechTexture]){t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;t.anisotropy=8;}
 export function wood(axis,index=0,species='wood'){
  const mat=new THREE.MeshStandardMaterial({color:0xac7136,roughness:.48,metalness:0,side:THREE.DoubleSide});
- mat.onBeforeCompile=s=>{s.uniforms.beechMap={value:beechTexture};s.uniforms.quiltMap={value:quiltTexture};s.uniforms.useQuilt={value:species==='maple'&&panelFigure==='quilted'?1:0};s.uniforms.grainAxis={value:axis==='x'?0:1};s.uniforms.grainSeed={value:species==='maple'?31:index*13.8};s.uniforms.isMaple={value:species==='maple'?1:0};s.uniforms.isBeech={value:species==='wood'?1:0};
+ const panelChoice={value:0};mat.userData.panelChoice=panelChoice;
+ mat.onBeforeCompile=s=>{s.uniforms.beechMap={value:beechTexture};s.uniforms.quiltMap={value:quiltTexture};s.uniforms.useQuilt={value:species==='maple'&&panelFigure==='quilted'?1:0};s.uniforms.grainAxis={value:axis==='x'?0:1};s.uniforms.grainSeed={value:species==='maple'?31:index*13.8};s.uniforms.panelChoice=panelChoice;s.uniforms.timberMaple={value:species==='maple'?1:0};s.uniforms.timberBeech={value:species==='wood'?1:0};
  s.vertexShader='varying vec3 vTimberPos; varying vec3 vTimberNormal;\n'+s.vertexShader;
  s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTimberPos=position; vTimberNormal=normal;');
  s.fragmentShader=`varying vec3 vTimberPos; varying vec3 vTimberNormal;
- uniform sampler2D beechMap; uniform sampler2D quiltMap; uniform float useQuilt; uniform float grainAxis; uniform float grainSeed; uniform float isBeech; uniform float isMaple;
+ uniform sampler2D beechMap; uniform sampler2D quiltMap; uniform float useQuilt; uniform float grainAxis; uniform float grainSeed; uniform float timberBeech; uniform float timberMaple; uniform float panelChoice;
  float timberHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float timberNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
  return mix(mix(timberHash(i),timberHash(i+vec2(1,0)),f.x),mix(timberHash(i+vec2(0,1)),timberHash(i+vec2(1,1)),f.x),f.y);}
  `+s.fragmentShader;
  s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+ float isMaple=timberMaple*step(1.5,panelChoice);
+ float isBeech=max(timberBeech,timberMaple*(1.0-step(1.5,panelChoice)));
  vec3 a=abs(vTimberNormal); float across=grainAxis<0.5?vTimberPos.y:vTimberPos.x;
  float along=grainAxis<0.5?vTimberPos.x:vTimberPos.y;
  if(a.x>0.7 && grainAxis>0.5) across=vTimberPos.z;
@@ -69,6 +72,18 @@ export function wood(axis,index=0,species='wood'){
  vec2 beechUV=vec2(.02+.36*strip,along/764.54+grainSeed*.009);
  vec3 beechColor=texture2D(beechMap,beechUV).rgb*vec3(.73244324,.46000360,.10876189);
  diffuseColor.rgb=mix(diffuseColor.rgb,beechColor*.76,isBeech*(1.0-endness));
+ // Flush marquetry study: one 3 by 3/4 inch tapered leaf, on the front only.
+ // Object coordinates keep the accent attached during opening and explosion.
+ vec2 leaf=vTimberPos.xy-vec2(196.85,320.675);
+ leaf=mat2(.978148,-.207912,.207912,.978148)*leaf;
+ float t=clamp(leaf.y/76.2+.5,0.0,1.0);
+ float leafWidth=9.525*pow(max(0.0,sin(t*3.14159265)),.85);
+ float leafEdge=max(abs(leaf.x+3.0*sin(t*3.14159265))-leafWidth,abs(leaf.y)-38.1);
+ float aa=max(fwidth(leafEdge),.08);
+ float mask=(1.0-smoothstep(-aa,aa,leafEdge))*step(.8,vTimberNormal.z);
+ mask*=timberMaple*step(.5,panelChoice)*(1.0-step(1.5,panelChoice));
+ vec3 curlyMaple=vec3(.687,.552,.366)*mapleTone;
+ diffuseColor.rgb=mix(diffuseColor.rgb,curlyMaple,mask);
  `);};mat.customProgramCacheKey=()=>`timber-${species}-${axis}-${index}-${panelFigure}`;return mat;
 }
 export function tigerEye(){

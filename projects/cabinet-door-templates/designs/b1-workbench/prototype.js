@@ -2,21 +2,22 @@ import {createSchematic} from './schematic.js?v=1';
 import {createOpeningView} from './openings.js?v=1';
 import * as THREE from '../elliptical/assembly/revisions/r10/vendor/three.module.js';
 import {OrbitControls} from '../elliptical/assembly/revisions/r10/vendor/OrbitControls.js';
-import {wood} from './materials.js';
+import {wood} from './materials.js?panel=1';
 import {MODEL as BASE} from './models/base.js?workbench=2';
-import {createCutList} from './parts-list.js?workbench=2';
+import {createCutList} from './parts-list.js?workbench=3';
 import {export3mf,download} from './export-3mf.js';
 const PROFILES=Object.fromEntries(await Promise.all(Array.from({length:10},(_,i)=>i+9).map(async i=>[i,await(await fetch(`./models/rail-${String(i).padStart(2,'0')}.json?hinges=3`)).json()])));
 const query=new URLSearchParams(location.search);
+let panelFinish=['beech','leaf','maple'].includes(query.get('panel'))?query.get('panel'):'beech';
 let currentRail=Math.max(9,Math.min(18,Math.round((Number(query.get('rail'))||1.5)*8))),currentRise=Math.max(0,Math.min(12,currentRail-3,Math.round((query.has('rise')?Number(query.get('rise'))||0:0.5)*8)));
-function compose(){const d=PROFILES[currentRail][currentRise],parts=BASE.parts.map(p=>d.parts.find(x=>x.name===p.name)||p),cuts=BASE.cuts.map(p=>d.cuts.find(x=>x.name===p.name)||p);return {parts,cuts,parameters:{...d.parameters,...BASE.parameters,arch_rise:d.parameters.arch_rise,arch_radius:d.parameters.arch_radius,top_rail_min_height:d.parameters.top_rail_min_height,top_rail_shoulder_height:d.parameters.top_rail_shoulder_height,top_rail_wood_above_groove:d.parameters.top_rail_wood_above_groove},validation:d.validation};}
+function compose(){const d=PROFILES[currentRail][currentRise],parts=BASE.parts.map(p=>d.parts.find(x=>x.name===p.name)||p),cuts=BASE.cuts.map(p=>d.cuts.find(x=>x.name===p.name)||p);return {parts,cuts,panelFinish,parameters:{...d.parameters,...BASE.parameters,arch_rise:d.parameters.arch_rise,arch_radius:d.parameters.arch_radius,top_rail_min_height:d.parameters.top_rail_min_height,top_rail_shoulder_height:d.parameters.top_rail_shoulder_height,top_rail_wood_above_groove:d.parameters.top_rail_wood_above_groove},validation:d.validation};}
 let MODEL=compose();
 const W=457.2,H=685.8,D=MODEL.parameters.depth;
 function setup(canvas,thumb=false){const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;const scene=new THREE.Scene();scene.background=new THREE.Color('#e9e6df');scene.add(new THREE.HemisphereLight(0xffffff,0xb9afa0,2));const key=new THREE.DirectionalLight(0xfff7e8,2.8);key.position.set(-400,1050,850);key.target.position.set(W/2,H/2,0);key.castShadow=true;Object.assign(key.shadow.camera,{left:-650,right:650,top:800,bottom:-800,near:1,far:2400});key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.45;scene.add(key,key.target);scene.add(new THREE.AmbientLight(0xffffff,.5));const wall=new THREE.Mesh(new THREE.PlaneGeometry(3500,3500),new THREE.MeshStandardMaterial({color:0xe4e0d6,roughness:1}));wall.position.set(W/2,H/2,-2);wall.receiveShadow=true;scene.add(wall);const camera=new THREE.PerspectiveCamera(33,1,1,6000);camera.position.set(W/2+660,H/2+360,1550);camera.lookAt(W/2,H/2,75);return{scene,camera,renderer,canvas,thumb};}
 const $=id=>document.getElementById(id),main=setup($('view'));const controls=new OrbitControls(main.camera,main.canvas);controls.target.set(W/2,H/2,75);controls.enableDamping=true;controls.minDistance=160;controls.maxDistance=2600;controls.update();
 const hingeLight=new THREE.PointLight(0xfff1d7,1.5,0,0);hingeLight.visible=false;main.scene.add(hingeLight);
 const group=new THREE.Group(),meshes=[];main.scene.add(group);
-MODEL.parts.forEach((p,i)=>{let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p.vertices.flat(),3));geo.setIndex(p.triangles.flat());geo=geo.toNonIndexed();geo.computeVertexNormals();const material=p.material==='brass'?new THREE.MeshStandardMaterial({color:0xbda25b,metalness:.72,roughness:.3}):wood(p.grain==='z'?'y':p.grain,i,p.material);material.side=THREE.FrontSide;if(p.material==='maple')material.color.setHex(0xd8c4a3);if(p.grain==='z'){const shader=material.onBeforeCompile;material.onBeforeCompile=s=>{shader(s);s.vertexShader=s.vertexShader.replace('vTimberPos=position; vTimberNormal=normal;','vTimberPos=position.xzy; vTimberNormal=normal.xzy;');};material.customProgramCacheKey=()=>`wood-z-${i}`;}
+MODEL.parts.forEach((p,i)=>{let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p.vertices.flat(),3));geo.setIndex(p.triangles.flat());geo=geo.toNonIndexed();geo.computeVertexNormals();const material=p.material==='brass'?new THREE.MeshStandardMaterial({color:0xbda25b,metalness:.72,roughness:.3}):wood(p.grain==='z'?'y':p.grain,i,p.material);material.side=THREE.FrontSide;if(p.material==='maple')material.userData.panelChoice.value=['beech','leaf','maple'].indexOf(panelFinish);if(p.grain==='z'){const shader=material.onBeforeCompile;material.onBeforeCompile=s=>{shader(s);s.vertexShader=s.vertexShader.replace('vTimberPos=position; vTimberNormal=normal;','vTimberPos=position.xzy; vTimberNormal=normal.xzy;');};material.customProgramCacheKey=()=>`wood-z-${i}`;}
  const m=new THREE.Mesh(geo,material);m.name=p.name;m.userData.part=p;m.castShadow=m.receiveShadow=true;group.add(m);meshes.push(m);
 });
 const contents=new THREE.Group();main.scene.add(contents);const bottleMat=new THREE.MeshStandardMaterial({color:0xa9b9ad,roughness:.6}),paperMat=new THREE.MeshStandardMaterial({color:0xf3f0e7,roughness:1}),capMat=new THREE.MeshStandardMaterial({color:0x535a52,roughness:.6});
@@ -43,10 +44,12 @@ const leader=new THREE.Line(new THREE.BufferGeometry().setFromPoints([catchPoint
 const labelCanvas=document.createElement('canvas');labelCanvas.width=512;labelCanvas.height=64;const lc=labelCanvas.getContext('2d');lc.fillStyle='#f5f0e5';lc.fillRect(0,0,512,64);lc.fillStyle='#503d22';lc.font='24px sans-serif';lc.textAlign='center';lc.fillText('Bullet catch · location only',256,40);
 const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(labelCanvas),depthTest:false,toneMapped:false}));label.position.copy(catchPoint).add(new THREE.Vector3(0,46,0));label.scale.set(150,18.75,1);catchMarker.add(label);
 const wall=main.scene.children.find(o=>o.geometry?.type==='PlaneGeometry');let mode='perspective',selected=null,isolatedNames=null;
+const panelMaterial=meshes.find(m=>m.userData.part.material==='maple').material;
 const schematic=createSchematic({scene:main.scene,renderer:main.renderer,meshes,contents,wall});
 function setAppearance(value){
  const enabled=value==='schematic';schematic.set(enabled);$('appearance').value=enabled?'schematic':'wood';
  document.querySelector('.viewer').classList.toggle('schematic',enabled);
+ $('panelOptions').hidden=enabled;
  const u=new URL(location);if(enabled)u.searchParams.set('style','schematic');else u.searchParams.set('style','wood');history.replaceState({},'',u);
 }
 $('appearance').onchange=e=>setAppearance(e.target.value);
@@ -57,10 +60,21 @@ function showOpenings(show){$('openingDimensions').checked=show;$('openingView')
 $('openingDimensions').onchange=e=>showOpenings(e.target.checked);
 showOpenings(query.get('openings')==='1');
 const cutlist=createCutList({root:$('cuts'),search:$('partSearch'),filter:$('partGroup'),count:$('partCount'),format:inchNumber,onSelect:name=>selectPart(name),onInspect:inspectParts});
+function setPanelFinish(value){
+ panelFinish=['beech','leaf','maple'].includes(value)?value:'beech';
+ MODEL.panelFinish=panelFinish;$('panelFinish').value=panelFinish;
+ panelMaterial.userData.panelChoice.value=['beech','leaf','maple'].indexOf(panelFinish);
+ panelMaterial.color.setHex(panelFinish==='maple'?0xd8c4a3:0xac7136);
+ $('panelNote').hidden=panelFinish!=='leaf';
+ cutlist.update(MODEL);
+ const u=new URL(location);u.searchParams.set('panel',panelFinish);history.replaceState({},'',u);
+}
+$('panelFinish').onchange=e=>setPanelFinish(e.target.value);
+setPanelFinish(panelFinish);
 function selectPart(name,fromModel=false){
  if(selected)selected.material.emissive.setHex(0);
  selected=meshes.find(m=>m.name===name)||null;
- if(selected){selected.material.emissive.setHex(0x17381c);$('selected').textContent=selected.name;cutlist.select(name,fromModel);}
+ if(selected){selected.material.emissive.setHex(0x17381c);$('selected').textContent=selected.userData.part.material==='maple'?'Door panel':selected.name.replace('Shaped maple-door pull','Door pull');cutlist.select(name,fromModel);}
 }
 function inspectParts(names){
  showOpenings(false);
@@ -129,4 +143,4 @@ $('archRise').oninput=e=>chooseArch(Number(e.target.value));$('railWidth').oninp
 $('download3mf').onclick=e=>{e.preventDefault();export3mf(MODEL,`cabinet-arch-${currentRise}-rail-${currentRail}.3mf`);};
 const unitlessParameters=new Set(['tail_count','dovetail_slope','full_pin_scale','drawer_tails_per_corner','drawer_dovetail_slope']);
 function settingsInInches(){return Object.fromEntries(Object.entries(MODEL.parameters).map(([k,v])=>[k,typeof v==='number'&&!unitlessParameters.has(k)?Number((v/25.4).toFixed(6)):v]));}
-$('downloadSettings').onclick=e=>{e.preventDefault();download(new Blob([JSON.stringify({arch_eighths:currentRise,rail_eighths:currentRail,dimension_units:'inches',parameters:settingsInInches(),preview:{appearance:$('appearance').value,door_degrees:Number($('doorAngle').value),left_drawer_inches:Number($('leftDrawer').value)/25.4,right_drawer_inches:Number($('rightDrawer').value)/25.4,right_middle_drawer_inches:Number($('rightMiddle').value)/25.4,right_upper_drawer_inches:Number($('rightUpper').value)/25.4,right_top_drawer_inches:Number($('rightTop').value)/25.4}},null,2)],{type:'application/json'}),'cabinet-settings.json');};updateArchUI();
+$('downloadSettings').onclick=e=>{e.preventDefault();download(new Blob([JSON.stringify({arch_eighths:currentRise,rail_eighths:currentRail,dimension_units:'inches',parameters:settingsInInches(),preview:{appearance:$('appearance').value,panel:panelFinish,door_degrees:Number($('doorAngle').value),left_drawer_inches:Number($('leftDrawer').value)/25.4,right_drawer_inches:Number($('rightDrawer').value)/25.4,right_middle_drawer_inches:Number($('rightMiddle').value)/25.4,right_upper_drawer_inches:Number($('rightUpper').value)/25.4,right_top_drawer_inches:Number($('rightTop').value)/25.4}},null,2)],{type:'application/json'}),'cabinet-settings.json');};updateArchUI();
