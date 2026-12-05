@@ -2033,7 +2033,7 @@
         "id": "b1-workbench",
         "group": "Cabinet",
         "label": "Bathroom cabinet",
-        "revision": "Butt hinges",
+        "revision": "Butt hinges \u00b7 backed upper compartments",
         "fabrication": "woodworking",
         "status": "Geometry checked; hardware provisional",
         "description": "Interactive European-beech cabinet with a tall door, five drawers, one open cubby, a finished cut list and opening proportions. Compare beech and the previous quilted-maple panel in wood view; schematic uses the same dimensional model.",
@@ -2068,6 +2068,14 @@
           [
             "Hinge strip",
             "\u00bc\u2033; two provisional brass butt hinges"
+          ],
+          [
+            "Upper back",
+            "One piece behind upper cupboard and right cubby; lower cupboard open"
+          ],
+          [
+            "Cupboard shelf usable depth",
+            "3 15/16\u2033 ahead of rear relief"
           ]
         ],
         "downloads": [
