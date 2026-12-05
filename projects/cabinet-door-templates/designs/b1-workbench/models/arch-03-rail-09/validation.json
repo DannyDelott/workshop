@@ -1,0 +1,66 @@
+{
+  "envelope_mm": [
+    457.2,
+    685.8,
+    176.21250010001
+  ],
+  "part_count": 29,
+  "all_watertight": true,
+  "step_reimport_valid": true,
+  "intersections": [],
+  "tail_boards": "vertical sides",
+  "tails_per_corner": 3,
+  "slope": "1:6",
+  "interior_pin_narrow_mm": 11.112499999999999,
+  "outside_half_pin_mm": 11.112499999999999,
+  "reveals_mm": 1.5875,
+  "door_mm": [
+    263.525,
+    536.575
+  ],
+  "drawers": [
+    {
+      "name": "Left",
+      "front_mm": [
+        266.2,
+        94.75
+      ],
+      "clear_mm": [
+        247.14999999999998,
+        138.1125,
+        85.225
+      ],
+      "center": 152.4
+    },
+    {
+      "name": "Right",
+      "front_mm": [
+        132.84999999999997,
+        94.75
+      ],
+      "clear_mm": [
+        113.79999999999997,
+        138.1125,
+        85.225
+      ],
+      "center": 371.475
+    }
+  ],
+  "cupboard_clear_width": 266.7,
+  "side_niche_clear_mm": [
+    133.34999999999997,
+    539.75,
+    171.45
+  ],
+  "divider_setback_from_door_mm": -1.5875,
+  "door_setback_from_case_mm": 1.5875,
+  "rail_setback_from_stiles_mm": 1.5875,
+  "panel_setback_from_rails_mm": 1.5875,
+  "case_depth_mm": 171.45,
+  "pull_projection_beyond_case_mm": 4.762499999999989,
+  "drawer_fit_clearance_mm": 0.25,
+  "drawer_boards_equal_height": true,
+  "drawer_joinery": "3 half-blind tails per corner, all 8 corners; 1:6; sides are tail boards",
+  "door_stop_lips": false,
+  "hardware": "Bullet catch specified; exact bore, strike and closed-position seating not yet specified. Hinges, wall fasteners, drawer fitting and load capacity provisional"
+}

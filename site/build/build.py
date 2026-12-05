@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'site'
 OUT = ROOT / '_site'
 FORMATS = {'.3mf', '.stl', '.step', '.brep', '.fcstd'}
-PUBLISHED = FORMATS | {'.html', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.json', '.md', '.py', '.txt', '.css', '.js', '.in'}
+PUBLISHED = FORMATS | {'.html', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.json', '.md', '.py', '.txt', '.css', '.js', '.in', '.zip'}
 EXCLUDED = {'archive', '.venv', '__pycache__', 'work', 'node_modules'}
 ICONS = {
     'arrow': 'M5 12h14m-6-6 6 6-6 6',
