@@ -24,7 +24,7 @@
       685.8,
       152.4
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
     "name": "Right tail board",
@@ -33,7 +33,7 @@
       685.8,
       152.4
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
     "name": "Bottom pin board",
@@ -42,7 +42,7 @@
       19.05,
       152.4
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
     "name": "Top pin board",
@@ -51,25 +51,16 @@
       19.049999999999955,
       152.4
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
-    "name": "Left drawer blade",
+    "name": "Full-width drawer blade",
     "xyz_mm": [
-      276.22499999999997,
+      428.62499999999994,
       19.049999999999997,
       152.4
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
-  },
-  {
-    "name": "Right drawer blade",
-    "xyz_mm": [
-      142.87499999999994,
-      19.049999999999997,
-      152.4
-    ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
     "name": "Right middle drawer blade",
@@ -78,7 +69,7 @@
       15.875,
       152.4
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
     "name": "Right upper drawer blade",
@@ -87,16 +78,25 @@
       15.875,
       152.4
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
-    "name": "Continuous center divider",
+    "name": "Upper center divider",
     "xyz_mm": [
       19.05000000000001,
-      660.4,
+      544.5125,
       152.4
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Lower drawer divider",
+    "xyz_mm": [
+      19.05000000000001,
+      106.3625,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
     "name": "Cupboard shelf",
@@ -105,7 +105,7 @@
       12.699999999999989,
       120.65
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
     "name": "Open niche shelf",
@@ -114,7 +114,7 @@
       15.875,
       152.4
     ],
-    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+    "note": "Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush"
   },
   {
     "name": "Door left stile",
