@@ -10,4 +10,4 @@ Parts and cutting-list layout informed by Christopher Schwarz: https://blog.lost
 
 Earlier design revisions remain available in the project library. Three.js is vendored with its MIT license in the earlier R10 assembly directory.
 
-Wood view panel choices: beech, beech with one curly-maple leaf, and the previous quilted-maple face. `?style=wood&panel=beech` opens the plain option; `panel=leaf` shows the accent; `panel=maple` restores the earlier face. The leaf is a 3″ × ¾″ visual layout only, shaded with illustrative curly figure. No inlay pocket or cutting template is included in the geometry downloads. Panel envelope and joinery stay the same; confirm veneer thickness before sizing the core.
+Wood view panel choices: beech and the previous quilted-maple face. `?style=wood&panel=beech` opens the plain option; `panel=maple` restores the earlier face. Panel envelope and joinery stay the same; confirm veneer thickness before sizing the core.

@@ -2,13 +2,13 @@ import {createSchematic} from './schematic.js?v=1';
 import {createOpeningView} from './openings.js?v=1';
 import * as THREE from '../elliptical/assembly/revisions/r10/vendor/three.module.js';
 import {OrbitControls} from '../elliptical/assembly/revisions/r10/vendor/OrbitControls.js';
-import {wood} from './materials.js?panel=1';
+import {wood} from './materials.js?panel=2';
 import {MODEL as BASE} from './models/base.js?workbench=2';
-import {createCutList} from './parts-list.js?workbench=3';
+import {createCutList} from './parts-list.js?workbench=4';
 import {export3mf,download} from './export-3mf.js';
 const PROFILES=Object.fromEntries(await Promise.all(Array.from({length:10},(_,i)=>i+9).map(async i=>[i,await(await fetch(`./models/rail-${String(i).padStart(2,'0')}.json?hinges=3`)).json()])));
 const query=new URLSearchParams(location.search);
-let panelFinish=['beech','leaf','maple'].includes(query.get('panel'))?query.get('panel'):'beech';
+let panelFinish=['beech','maple'].includes(query.get('panel'))?query.get('panel'):'beech';
 let currentRail=Math.max(9,Math.min(18,Math.round((Number(query.get('rail'))||1.5)*8))),currentRise=Math.max(0,Math.min(12,currentRail-3,Math.round((query.has('rise')?Number(query.get('rise'))||0:0.5)*8)));
 function compose(){const d=PROFILES[currentRail][currentRise],parts=BASE.parts.map(p=>d.parts.find(x=>x.name===p.name)||p),cuts=BASE.cuts.map(p=>d.cuts.find(x=>x.name===p.name)||p);return {parts,cuts,panelFinish,parameters:{...d.parameters,...BASE.parameters,arch_rise:d.parameters.arch_rise,arch_radius:d.parameters.arch_radius,top_rail_min_height:d.parameters.top_rail_min_height,top_rail_shoulder_height:d.parameters.top_rail_shoulder_height,top_rail_wood_above_groove:d.parameters.top_rail_wood_above_groove},validation:d.validation};}
 let MODEL=compose();
@@ -17,7 +17,7 @@ function setup(canvas,thumb=false){const renderer=new THREE.WebGLRenderer({canva
 const $=id=>document.getElementById(id),main=setup($('view'));const controls=new OrbitControls(main.camera,main.canvas);controls.target.set(W/2,H/2,75);controls.enableDamping=true;controls.minDistance=160;controls.maxDistance=2600;controls.update();
 const hingeLight=new THREE.PointLight(0xfff1d7,1.5,0,0);hingeLight.visible=false;main.scene.add(hingeLight);
 const group=new THREE.Group(),meshes=[];main.scene.add(group);
-MODEL.parts.forEach((p,i)=>{let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p.vertices.flat(),3));geo.setIndex(p.triangles.flat());geo=geo.toNonIndexed();geo.computeVertexNormals();const material=p.material==='brass'?new THREE.MeshStandardMaterial({color:0xbda25b,metalness:.72,roughness:.3}):wood(p.grain==='z'?'y':p.grain,i,p.material);material.side=THREE.FrontSide;if(p.material==='maple')material.userData.panelChoice.value=['beech','leaf','maple'].indexOf(panelFinish);if(p.grain==='z'){const shader=material.onBeforeCompile;material.onBeforeCompile=s=>{shader(s);s.vertexShader=s.vertexShader.replace('vTimberPos=position; vTimberNormal=normal;','vTimberPos=position.xzy; vTimberNormal=normal.xzy;');};material.customProgramCacheKey=()=>`wood-z-${i}`;}
+MODEL.parts.forEach((p,i)=>{let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p.vertices.flat(),3));geo.setIndex(p.triangles.flat());geo=geo.toNonIndexed();geo.computeVertexNormals();const material=p.material==='brass'?new THREE.MeshStandardMaterial({color:0xbda25b,metalness:.72,roughness:.3}):wood(p.grain==='z'?'y':p.grain,i,p.material);material.side=THREE.FrontSide;if(p.material==='maple')material.userData.panelChoice.value=['beech','maple'].indexOf(panelFinish);if(p.grain==='z'){const shader=material.onBeforeCompile;material.onBeforeCompile=s=>{shader(s);s.vertexShader=s.vertexShader.replace('vTimberPos=position; vTimberNormal=normal;','vTimberPos=position.xzy; vTimberNormal=normal.xzy;');};material.customProgramCacheKey=()=>`wood-z-${i}`;}
  const m=new THREE.Mesh(geo,material);m.name=p.name;m.userData.part=p;m.castShadow=m.receiveShadow=true;group.add(m);meshes.push(m);
 });
 const contents=new THREE.Group();main.scene.add(contents);const bottleMat=new THREE.MeshStandardMaterial({color:0xa9b9ad,roughness:.6}),paperMat=new THREE.MeshStandardMaterial({color:0xf3f0e7,roughness:1}),capMat=new THREE.MeshStandardMaterial({color:0x535a52,roughness:.6});
@@ -61,11 +61,10 @@ $('openingDimensions').onchange=e=>showOpenings(e.target.checked);
 showOpenings(query.get('openings')==='1');
 const cutlist=createCutList({root:$('cuts'),search:$('partSearch'),filter:$('partGroup'),count:$('partCount'),format:inchNumber,onSelect:name=>selectPart(name),onInspect:inspectParts});
 function setPanelFinish(value){
- panelFinish=['beech','leaf','maple'].includes(value)?value:'beech';
+ panelFinish=['beech','maple'].includes(value)?value:'beech';
  MODEL.panelFinish=panelFinish;$('panelFinish').value=panelFinish;
- panelMaterial.userData.panelChoice.value=['beech','leaf','maple'].indexOf(panelFinish);
+ panelMaterial.userData.panelChoice.value=['beech','maple'].indexOf(panelFinish);
  panelMaterial.color.setHex(panelFinish==='maple'?0xd8c4a3:0xac7136);
- $('panelNote').hidden=panelFinish!=='leaf';
  cutlist.update(MODEL);
  const u=new URL(location);u.searchParams.set('panel',panelFinish);history.replaceState({},'',u);
 }
