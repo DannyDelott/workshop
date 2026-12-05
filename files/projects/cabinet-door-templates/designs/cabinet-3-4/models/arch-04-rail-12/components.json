@@ -1,0 +1,506 @@
+[
+  {
+    "name": "Cabinet straight French cleat",
+    "xyz_mm": [
+      419.09999999999997,
+      47.625,
+      19.05
+    ],
+    "note": "Cabinet-fixed straight cleat, 45-degree bevel; part of 3-inch assembled top band. Fastening to case not yet detailed."
+  },
+  {
+    "name": "Wall-mounted flag back and cleat",
+    "xyz_mm": [
+      419.09999999999997,
+      149.2249999999999,
+      19.05
+    ],
+    "note": "One assumed 3/4-inch beech-faced structural plywood blank: full-width beveled top band plus drops to the upper-right shelf and upper cupboard shelf. Wall-fastened; not captured in cabinet grooves. Screw pattern and wall anchors await wall construction and load."
+  },
+  {
+    "name": "Left tail board",
+    "xyz_mm": [
+      19.05000000000001,
+      609.6,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Right tail board",
+    "xyz_mm": [
+      19.05000000000001,
+      609.6,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Bottom pin board",
+    "xyz_mm": [
+      457.2,
+      19.05,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Top pin board",
+    "xyz_mm": [
+      457.2,
+      19.049999999999955,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Left drawer blade",
+    "xyz_mm": [
+      276.22499999999997,
+      19.049999999999997,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Right drawer blade",
+    "xyz_mm": [
+      142.87499999999994,
+      19.049999999999997,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Right middle drawer blade",
+    "xyz_mm": [
+      142.87499999999994,
+      15.875,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Right upper drawer blade",
+    "xyz_mm": [
+      142.87499999999994,
+      15.875,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Continuous center divider",
+    "xyz_mm": [
+      19.05000000000001,
+      584.2,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Cupboard shelf",
+    "xyz_mm": [
+      276.22499999999997,
+      12.699999999999989,
+      120.65
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Open niche shelf",
+    "xyz_mm": [
+      142.87499999999994,
+      15.875,
+      152.4
+    ],
+    "note": "Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush"
+  },
+  {
+    "name": "Door left stile",
+    "xyz_mm": [
+      28.575000000000003,
+      467.51875000000007,
+      19.050000000000324
+    ],
+    "note": "Rails include 12.7 mm tenons; top inner arch rises 12.7 mm, outer top stays straight"
+  },
+  {
+    "name": "Door right stile",
+    "xyz_mm": [
+      28.57499999999999,
+      467.51875000000007,
+      19.05000000000001
+    ],
+    "note": "Rails include 12.7 mm tenons; top inner arch rises 12.7 mm, outer top stays straight"
+  },
+  {
+    "name": "Door bottom rail",
+    "xyz_mm": [
+      225.42499999999995,
+      38.10000000000001,
+      17.462500000000006
+    ],
+    "note": "Rails include 12.7 mm tenons; top inner arch rises 12.7 mm, outer top stays straight"
+  },
+  {
+    "name": "Arched door top rail",
+    "xyz_mm": [
+      225.42499999999995,
+      38.10000000000002,
+      17.462500000000006
+    ],
+    "note": "Rails include 12.7 mm tenons; top inner arch rises 12.7 mm, outer top stays straight"
+  },
+  {
+    "name": "Arched maple veneered panel",
+    "xyz_mm": [
+      208.72499999999997,
+      412.7187500000001,
+      14.287499999999994
+    ],
+    "note": "3/32 inch veneer each side, 3/8 inch core; curved rebated tongue, composite envelope"
+  },
+  {
+    "name": "Beech hinge strip",
+    "xyz_mm": [
+      6.349999999999998,
+      470.6937500000001,
+      25.400000000000006
+    ],
+    "note": "1/4 inch thick against inside left case; assumed 1 inch deep; front flush with door, 1/16 inch behind case. Hinge mortises modeled; strip attachment and screws not specified."
+  },
+  {
+    "name": "Brass hinge 1 fixed leaf",
+    "xyz_mm": [
+      4.762500000000003,
+      50.79999999999998,
+      21.431250000000006
+    ],
+    "note": "Provisional 2 inch butt hinge: 1/16 inch leaf, 3/16 inch barrel; center 2-1/2 inches from door end. Undrilled leaves; replace dimensions and fastener pattern with chosen hardware."
+  },
+  {
+    "name": "Brass hinge 1 door leaf",
+    "xyz_mm": [
+      4.762500000000003,
+      50.79999999999998,
+      21.431250000000006
+    ],
+    "note": "Provisional 2 inch butt hinge: 1/16 inch leaf, 3/16 inch barrel; center 2-1/2 inches from door end. Undrilled leaves; replace dimensions and fastener pattern with chosen hardware."
+  },
+  {
+    "name": "Brass hinge 1 pin",
+    "xyz_mm": [
+      1.3999999999999986,
+      50.79999999999998,
+      1.3999999999999773
+    ],
+    "note": "Provisional 2 inch butt hinge: 1/16 inch leaf, 3/16 inch barrel; center 2-1/2 inches from door end. Undrilled leaves; replace dimensions and fastener pattern with chosen hardware."
+  },
+  {
+    "name": "Brass hinge 2 fixed leaf",
+    "xyz_mm": [
+      4.762500000000003,
+      50.799999999999955,
+      21.431250000000006
+    ],
+    "note": "Provisional 2 inch butt hinge: 1/16 inch leaf, 3/16 inch barrel; center 2-1/2 inches from door end. Undrilled leaves; replace dimensions and fastener pattern with chosen hardware."
+  },
+  {
+    "name": "Brass hinge 2 door leaf",
+    "xyz_mm": [
+      4.762500000000003,
+      50.799999999999955,
+      21.431250000000006
+    ],
+    "note": "Provisional 2 inch butt hinge: 1/16 inch leaf, 3/16 inch barrel; center 2-1/2 inches from door end. Undrilled leaves; replace dimensions and fastener pattern with chosen hardware."
+  },
+  {
+    "name": "Brass hinge 2 pin",
+    "xyz_mm": [
+      1.3999999999999986,
+      50.799999999999955,
+      1.3999999999999773
+    ],
+    "note": "Provisional 2 inch butt hinge: 1/16 inch leaf, 3/16 inch barrel; center 2-1/2 inches from door end. Undrilled leaves; replace dimensions and fastener pattern with chosen hardware."
+  },
+  {
+    "name": "Left drawer front",
+    "xyz_mm": [
+      266.2,
+      81.25625000000001,
+      12.699999999999989
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Left drawer left side",
+    "xyz_mm": [
+      9.525000000000002,
+      81.25625000000001,
+      131.76250000000002
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Left drawer right side",
+    "xyz_mm": [
+      9.525000000000034,
+      81.25625000000001,
+      131.76250000000002
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Left drawer back",
+    "xyz_mm": [
+      266.2,
+      81.25625000000001,
+      12.699999999999998
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Left drawer bottom",
+    "xyz_mm": [
+      253.49999999999997,
+      6.350000000000001,
+      125.4125
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right drawer front",
+    "xyz_mm": [
+      132.84999999999997,
+      81.25625000000001,
+      12.699999999999989
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right drawer left side",
+    "xyz_mm": [
+      9.524999999999977,
+      81.25625000000001,
+      131.76250000000002
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right drawer right side",
+    "xyz_mm": [
+      9.524999999999977,
+      81.25625000000001,
+      131.76250000000002
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right drawer back",
+    "xyz_mm": [
+      132.84999999999997,
+      81.25625000000001,
+      12.699999999999998
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right drawer bottom",
+    "xyz_mm": [
+      120.14999999999998,
+      6.350000000000001,
+      125.4125
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right middle drawer front",
+    "xyz_mm": [
+      132.84999999999997,
+      81.25625000000001,
+      12.699999999999989
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right middle drawer left side",
+    "xyz_mm": [
+      9.525000000000034,
+      81.25625000000001,
+      117.47500000000001
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right middle drawer right side",
+    "xyz_mm": [
+      9.524999999999977,
+      81.25625000000001,
+      117.47500000000001
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right middle drawer back",
+    "xyz_mm": [
+      132.84999999999997,
+      81.25625000000001,
+      12.7
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right middle drawer bottom",
+    "xyz_mm": [
+      120.14999999999998,
+      6.349999999999994,
+      111.125
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right upper drawer front",
+    "xyz_mm": [
+      132.84999999999997,
+      81.25625000000002,
+      12.699999999999989
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right upper drawer left side",
+    "xyz_mm": [
+      9.525000000000034,
+      81.25625000000002,
+      117.47500000000001
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right upper drawer right side",
+    "xyz_mm": [
+      9.524999999999977,
+      81.25625000000002,
+      117.47500000000001
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right upper drawer back",
+    "xyz_mm": [
+      132.84999999999997,
+      81.25625000000002,
+      12.7
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right upper drawer bottom",
+    "xyz_mm": [
+      120.14999999999998,
+      6.349999999999994,
+      111.125
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right top drawer front",
+    "xyz_mm": [
+      132.84999999999997,
+      81.25625000000002,
+      12.699999999999989
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right top drawer left side",
+    "xyz_mm": [
+      9.525000000000034,
+      81.25625000000002,
+      117.47500000000001
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right top drawer right side",
+    "xyz_mm": [
+      9.524999999999977,
+      81.25625000000002,
+      117.47500000000001
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right top drawer back",
+    "xyz_mm": [
+      132.84999999999997,
+      81.25625000000002,
+      12.7
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Right top drawer bottom",
+    "xyz_mm": [
+      120.14999999999998,
+      6.350000000000023,
+      111.125
+    ],
+    "note": "Three half-blind dovetails per corner, 1:6; tails on sides, sockets in front/back. Front blind lap 1/4 inch; rear lap 1/4 inch. All four boards share full height; 0.25 mm nominal clearance per opening edge; piston fit requires final hand fitting. Bottom grooves modeled"
+  },
+  {
+    "name": "Shaped maple-door pull",
+    "xyz_mm": [
+      9.525000200001216,
+      76.20000020000009,
+      6.350000200003109
+    ],
+    "note": ""
+  },
+  {
+    "name": "Left shaped drawer pull",
+    "xyz_mm": [
+      57.15000020000103,
+      9.525000199999994,
+      6.350000200001631
+    ],
+    "note": ""
+  },
+  {
+    "name": "Right shaped drawer pull",
+    "xyz_mm": [
+      38.10000020000007,
+      9.525000199999994,
+      6.35000020000345
+    ],
+    "note": ""
+  },
+  {
+    "name": "Right middle shaped drawer pull",
+    "xyz_mm": [
+      38.10000020000007,
+      9.525000199999965,
+      6.350000200002853
+    ],
+    "note": ""
+  },
+  {
+    "name": "Right upper shaped drawer pull",
+    "xyz_mm": [
+      38.10000020000007,
+      9.525000200018951,
+      6.350000200009589
+    ],
+    "note": ""
+  },
+  {
+    "name": "Right top shaped drawer pull",
+    "xyz_mm": [
+      38.10000020001081,
+      9.525000200000022,
+      6.350000200005496
+    ],
+    "note": ""
+  }
+]
