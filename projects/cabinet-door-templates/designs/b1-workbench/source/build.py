@@ -40,7 +40,7 @@ for side,x in enumerate([0,W-S]):
    if side==0:left=left.fuse(tail)
    else:right=right.fuse(tail)
    horiz[end]=horiz[end].cut(tail)
-# Prepare the center stock, then split it above and below the full-width drawer blade.
+# Continuous vertical divider; horizontal ends engage shallow stopped dados.
 divider=box(DX,S,0,S,H-2*S,DP)
 p['divider_end_front_stop']=6.35;p['divider_end_housing_depth']=GD
 bottom_tongue=box(DX+6.35,S-GD,0,6.35,GD,DP-p['divider_end_front_stop'])
@@ -58,21 +58,21 @@ def housed_horizontal(x0,x1,y,depth,thickness=HT):
  body=box(x0,y,0,x1-x0,thickness,depth)
  for xx in [x0-HD,x1]:body=body.fuse(box(xx,y,0,HD,thickness,depth-STOP))
  return body.clean()
-full_web=housed_horizontal(S,W-S,p['drawer_web_y'],D)
-left=left.cut(full_web);right=right.cut(full_web)
+web_left=housed_horizontal(S,DX,p['drawer_web_y'],D)
+web_right=housed_horizontal(DX+S,W-S,p['drawer_web_y'],D)
 short=housed_horizontal(S,DX,406.4,D-31.75,12.7)
 p['right_middle_opening_height']=95.25;p['right_shallow_opening_height']=95.25;p['right_middle_floor']=B;p['right_upper_floor']=244.475;p['right_top_floor']=355.6;p['right_niche_floor']=466.725;p['bottom_drawer_band_pitch']=114.3;p['upper_drawer_band_pitch']=111.125;p['upper_horizontal_thickness']=UPPER_HT;p['concealed_shelf_thickness']=12.7
 right_middle_web=housed_horizontal(DX+S,W-S,228.6,D,UPPER_HT)
 right_upper_web=housed_horizontal(DX+S,W-S,339.725,D,UPPER_HT)
 side_shelf=housed_horizontal(DX+S,W-S,p['right_niche_floor']-UPPER_HT,D,UPPER_HT)
-for horizontal in [short]:
+for horizontal in [web_left,short]:
  left=left.cut(horizontal);divider=divider.cut(horizontal)
-for horizontal in [right_middle_web,right_upper_web,side_shelf]:
+for horizontal in [web_right,right_middle_web,right_upper_web,side_shelf]:
  right=right.cut(horizontal);divider=divider.cut(horizontal)
 p['horizontal_thickness']=HT;p['dado_depth']=HD;p['dado_front_stop']=STOP;p['divider_remaining_web']=S-2*HD
 assert abs(p['divider_remaining_web']-9.525)<1e-6
 # Verify the full center web and front bridges actually survive the cuts.
-for yy in [406.4]:
+for yy in [p['drawer_web_y'],406.4]:
  for sample in [box(DX+HD,yy,0,S-2*HD,HT,100),box(DX,yy,D-STOP,S,HT,STOP)]:
   assert abs(divider.intersect(sample).Volume()-sample.Volume())<1e-4
 # One wall-fixed flag back with integral top cleat; cabinet retains a straight mate.
@@ -109,23 +109,7 @@ short=short.cut(box(S,406.4,0,DX-S+p['flag_divider_overlap'],12.7,S+1.5875))
 # The back covers the upper compartment to the shelf, with the lower cupboard open.
 assert abs(wall_flag.intersect(cupboard_drop).Volume()-cupboard_drop.Volume())<1e-4
 assert wall_flag.intersect(box(S,133.35,0,DX-S,406.4-133.35,S)).Volume()<1e-4
-# Two separate verticals terminate at the continuous horizontal. Their 1/4-inch
-# centered stub tenons enter 3/16-inch stopped housings, leaving a 3/8-inch web.
-p['divider_blade_housing_depth']=HD
-p['drawer_blade_remaining_web']=HT-2*HD
-upper_divider=divider.intersect(box(DX,B,0,S,H-B+GD,DP))
-lower_divider=divider.intersect(box(DX,S-GD,0,S,p['drawer_web_y']-(S-GD),DP))
-upper_stub=box(DX+6.35,B-HD,0,6.35,HD,DP-STOP)
-lower_stub=box(DX+6.35,p['drawer_web_y'],0,6.35,HD,DP-STOP)
-upper_divider=upper_divider.fuse(upper_stub).clean()
-lower_divider=lower_divider.fuse(lower_stub).clean()
-full_web=full_web.cut(upper_stub).cut(lower_stub).clean()
-# Verify uninterrupted horizontal wood between the two shallow housings and
-# at the front edge, where the horizontal must visually run side to side.
-for sample in [box(S,p['drawer_web_y']+HD,0,W-2*S,HT-2*HD,D),
-               box(S,p['drawer_web_y'],D-STOP,W-2*S,HT,STOP)]:
- assert abs(full_web.intersect(sample).Volume()-sample.Volume())<1e-4
-for name,shape,grain in [('Left tail board',left,'y'),('Right tail board',right,'y'),('Bottom pin board',horiz[0],'x'),('Top pin board',horiz[1],'x'),('Full-width drawer blade',full_web,'x'),('Right middle drawer blade',right_middle_web,'x'),('Right upper drawer blade',right_upper_web,'x'),('Upper center divider',upper_divider,'y'),('Lower drawer divider',lower_divider,'y'),('Cupboard shelf',short,'x'),('Open niche shelf',side_shelf,'x')]:add(name,shape,grain,note='Blank envelope includes modeled joinery; 3/4-inch full-width lowest drawer horizontal, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in the case sides and upper divider; split divider has 1/4-inch outer end housings and 3/16-inch blade housings, all stopped 1/4 inch short of front; exposed casework flush')
+for name,shape,grain in [('Left tail board',left,'y'),('Right tail board',right,'y'),('Bottom pin board',horiz[0],'x'),('Top pin board',horiz[1],'x'),('Left drawer blade',web_left,'x'),('Right drawer blade',web_right,'x'),('Right middle drawer blade',right_middle_web,'x'),('Right upper drawer blade',right_upper_web,'x'),('Continuous center divider',divider,'y'),('Cupboard shelf',short,'x'),('Open niche shelf',side_shelf,'x')]:add(name,shape,grain,note='Blank envelope includes modeled joinery; 3/4-inch lowest drawer horizontals, 5/8-inch upper right horizontals and niche shelf, 1/2-inch concealed shelf; ends seat in 3/16-inch-deep stopped dados with 1/4-inch front stops in continuous verticals; center-divider end tongues and top/bottom housings also stop 1/4 inch short of front; exposed casework flush')
 # Single inset maple door: full-length stiles, recessed rails, fitted tenons.
 x=S+p['hinge_strip_thickness']+R;y=B+R;dw=DX-S-p['hinge_strip_thickness']-2*R;dh=H-S-B-2*R;F=p['door_frame_width'];z=p['door_back_z'];T=p['stock'];rt=p['rail_thickness'];bottom_h=38.1;top_h=round(args.rail_eighths*3.175,3)
 stiles=[box(x,y,z,F,dh,T),box(x+dw-F,y,z,F,dh,T)];rails=[];tenon_len=12.7;tz=z+5.175
@@ -253,7 +237,7 @@ with zipfile.ZipFile(OUT/'cabinet.3mf','w',zipfile.ZIP_DEFLATED) as out:
  out.writestr('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>');out.writestr('_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>');out.writestr('3D/3dmodel.model',ET.tostring(root,encoding='utf-8',xml_declaration=True))
 assert cq.importers.importStep(str(OUT/'cabinet.step')).val().isValid()
 bb=exact_bounds(compound);assert all(abs(a-b)<1e-4 for a,b in zip([bb.xlen,bb.ylen,bb.zlen],[W,H,p['overall_depth']]))
-v=dict(envelope_mm=[bb.xlen,bb.ylen,bb.zlen],part_count=len(parts),all_watertight=True,step_reimport_valid=True,intersections=collisions,tail_boards='vertical sides',tails_per_corner=3,slope='1:6',interior_pin_narrow_mm=pin,outside_half_pin_mm=old_pin/2,reveals_mm=R,door_mm=[dw,dh],drawers=drawers,cupboard_clear_width=DX-S,side_niche_clear_mm=[W-S-DX-S,H-S-p['right_niche_floor'],D-S],divider_setback_from_door_mm=p['divider_setback_from_door'],door_setback_from_case_mm=p['depth_step'],rail_setback_from_stiles_mm=p['depth_step'],panel_setback_from_rails_mm=p['depth_step'],case_depth_mm=D,pull_projection_beyond_case_mm=p['overall_depth']-D,flag_back_wall_fixed=True,mount_lift_samples_mm=mount_checks,upper_niche_clear_depth_mm=p['upper_niche_clear_depth'],upper_cupboard_backed=True,lower_cupboard_open=True,cupboard_shelf_usable_depth_mm=p['cupboard_shelf_usable_depth'],drawer_fit_clearance_mm=FIT,drawer_boards_equal_height=True,full_width_drawer_blade=True,center_divider_split=True,drawer_blade_remaining_web_mm=p['drawer_blade_remaining_web'],drawer_joinery='3 half-blind tails per corner, all 20 corners; 1:6; sides are tail boards',door_stop_lips=False,door_swing_sample_degrees=swing_samples,hardware='Two provisional brass butt hinges and mortised 1/4-inch hinge strip. Sampled CAD swing checked; actual hardware dimensions, screws, strip fixing, bullet catch, wall fasteners and physical fitting remain unspecified')
+v=dict(envelope_mm=[bb.xlen,bb.ylen,bb.zlen],part_count=len(parts),all_watertight=True,step_reimport_valid=True,intersections=collisions,tail_boards='vertical sides',tails_per_corner=3,slope='1:6',interior_pin_narrow_mm=pin,outside_half_pin_mm=old_pin/2,reveals_mm=R,door_mm=[dw,dh],drawers=drawers,cupboard_clear_width=DX-S,side_niche_clear_mm=[W-S-DX-S,H-S-p['right_niche_floor'],D-S],divider_setback_from_door_mm=p['divider_setback_from_door'],door_setback_from_case_mm=p['depth_step'],rail_setback_from_stiles_mm=p['depth_step'],panel_setback_from_rails_mm=p['depth_step'],case_depth_mm=D,pull_projection_beyond_case_mm=p['overall_depth']-D,flag_back_wall_fixed=True,mount_lift_samples_mm=mount_checks,upper_niche_clear_depth_mm=p['upper_niche_clear_depth'],upper_cupboard_backed=True,lower_cupboard_open=True,cupboard_shelf_usable_depth_mm=p['cupboard_shelf_usable_depth'],drawer_fit_clearance_mm=FIT,drawer_boards_equal_height=True,drawer_joinery='3 half-blind tails per corner, all 20 corners; 1:6; sides are tail boards',door_stop_lips=False,door_swing_sample_degrees=swing_samples,hardware='Two provisional brass butt hinges and mortised 1/4-inch hinge strip. Sampled CAD swing checked; actual hardware dimensions, screws, strip fixing, bullet catch, wall fasteners and physical fitting remain unspecified')
 (OUT/'model-data.js').write_text('export const MODEL = '+json.dumps(dict(parameters=p,parts=meshes,validation=v,cuts=cuts),separators=(',',':'))+';\n');(OUT/'validation.json').write_text(json.dumps(v,indent=2));(OUT/'components.json').write_text(json.dumps(cuts,indent=2));(OUT/'parameters.json').write_text(json.dumps(p,indent=2));print(json.dumps(v,indent=2))
 
 if args.eighths==4 and args.rail_eighths==12:

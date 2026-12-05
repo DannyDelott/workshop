@@ -1,10 +1,10 @@
 import {createSchematic} from './schematic.js?v=1';
-import {createOpeningView} from './openings.js?v=2';
+import {createOpeningView} from './openings.js?v=1';
 import * as THREE from '../elliptical/assembly/revisions/r10/vendor/three.module.js';
 import {OrbitControls} from '../elliptical/assembly/revisions/r10/vendor/OrbitControls.js';
 import {wood} from './materials.js?panel=2';
-import {MODEL as BASE} from './models/base.js?workbench=4';
-import {createCutList} from './parts-list.js?workbench=6';
+import {MODEL as BASE} from './models/base.js?workbench=3';
+import {createCutList} from './parts-list.js?workbench=5';
 import {export3mf,download} from './export-3mf.js';
 const PROFILES=Object.fromEntries(await Promise.all(Array.from({length:10},(_,i)=>i+9).map(async i=>[i,await(await fetch(`./models/rail-${String(i).padStart(2,'0')}.json?hinges=3`)).json()])));
 const query=new URLSearchParams(location.search);
@@ -88,7 +88,7 @@ $('showAssembly').onclick=()=>view('perspective');
 $('resetView').onclick=()=>{if(selected)selected.material.emissive.setHex(0);selected=null;$('selected').textContent='Select a part in the model or list';view('perspective');};
 $('printCutlist').onclick=()=>window.print();
 $('downloadCutlist').onclick=e=>{e.preventDefault();download(new Blob([cutlist.csv()],{type:'text/csv;charset=utf-8'}),'cabinet-cut-list.csv');};
-function offset(p,t){const n=p.name;if(mode==='mounting')return p.group==='wallFlag'?[0,0,0]:[0,Math.min(1,t*2)*25.4,Math.max(0,t*2-1)*160];if(p.group==='wallFlag')return[0,0,-110*t];if(mode==='drawerJoinery'){if(p.group==='drawerFront')return[0,0,100*t];if(n.endsWith('left side'))return[-35*t,0,0];if(n.endsWith('right side'))return[35*t,0,0];if(n.endsWith('back'))return[0,0,-70*t];if(n.endsWith('bottom'))return[0,-45*t,0];return[0,0,0];}if(mode==='dados'){if(p.group==='hingeFixed')return[-70*t,0,0];if(n==='Left tail board')return[-100*t,0,0];if(n==='Right tail board')return[100*t,0,0];if(n==='Top pin board')return[0,90*t,0];if(n==='Bottom pin board')return[0,-90*t,0];if(/shelf|drawer blade/.test(n))return[0,0,450*t];if(n==='Upper center divider')return[0,65*t,0];if(n==='Lower drawer divider')return[0,-45*t,0];return[0,0,0];}if(p.group==='hingeFixed')return[-70*t,0,0];if(n==='Left tail board')return[-100*t,0,0];if(n==='Right tail board')return[100*t,0,0];if(n==='Top pin board')return[0,110*t,0];if(n==='Bottom pin board')return[0,-110*t,0];if(p.group==='front')return[0,0,110*t];if(p.group==='drawerFront')return[0,0,110*t];if(p.group==='drawer')return[0,-25*t,55*t];if(p.group==='cleat')return[0,0,-65*t];if(p.group==='tray')return[0,0,85*t];return[0,0,0];}
+function offset(p,t){const n=p.name;if(mode==='mounting')return p.group==='wallFlag'?[0,0,0]:[0,Math.min(1,t*2)*25.4,Math.max(0,t*2-1)*160];if(p.group==='wallFlag')return[0,0,-110*t];if(mode==='drawerJoinery'){if(p.group==='drawerFront')return[0,0,100*t];if(n.endsWith('left side'))return[-35*t,0,0];if(n.endsWith('right side'))return[35*t,0,0];if(n.endsWith('back'))return[0,0,-70*t];if(n.endsWith('bottom'))return[0,-45*t,0];return[0,0,0];}if(mode==='dados'){if(p.group==='hingeFixed')return[-70*t,0,0];if(n==='Left tail board')return[-100*t,0,0];if(n==='Right tail board')return[100*t,0,0];if(n==='Top pin board')return[0,90*t,0];if(n==='Bottom pin board')return[0,-90*t,0];if(/shelf|drawer blade/.test(n))return[0,0,450*t];return[0,0,0];}if(p.group==='hingeFixed')return[-70*t,0,0];if(n==='Left tail board')return[-100*t,0,0];if(n==='Right tail board')return[100*t,0,0];if(n==='Top pin board')return[0,110*t,0];if(n==='Bottom pin board')return[0,-110*t,0];if(p.group==='front')return[0,0,110*t];if(p.group==='drawerFront')return[0,0,110*t];if(p.group==='drawer')return[0,-25*t,55*t];if(p.group==='cleat')return[0,0,-65*t];if(p.group==='tray')return[0,0,85*t];return[0,0,0];}
 function state(){
  const e=Number($('explode').value)/100,parked=!!isolatedNames||e>0||['dados','joinery','drawerJoinery','storage','mounting'].includes(mode)||$('cutaway').checked;
  const angle=parked?0:Number($('doorAngle').value),left=parked?0:Number($('leftDrawer').value),right=parked?0:Number($('rightDrawer').value),rightMiddle=parked?0:Number($('rightMiddle').value),rightUpper=parked?0:Number($('rightUpper').value),rightTop=parked?0:Number($('rightTop').value);

@@ -144,9 +144,6 @@
   "cupboard_shelf_usable_depth_mm": 100.0125,
   "drawer_fit_clearance_mm": 0.25,
   "drawer_boards_equal_height": true,
-  "full_width_drawer_blade": true,
-  "center_divider_split": true,
-  "drawer_blade_remaining_web_mm": 9.525,
   "drawer_joinery": "3 half-blind tails per corner, all 20 corners; 1:6; sides are tail boards",
   "door_stop_lips": false,
   "door_swing_sample_degrees": [
