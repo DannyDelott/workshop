@@ -2,9 +2,9 @@
 export function openingLayout(model) {
   const p=model.parameters,b=name=>model.parts.find(part=>part.name===name).bounds;
   const left=b('Left tail board')[3],right=b('Right tail board')[0];
-  const divider=b('Upper center divider'),shelf=b('Cupboard shelf');
+  const divider=b('Continuous center divider'),shelf=b('Cupboard shelf');
   const top=b('Top pin board')[1],bottom=b('Bottom pin board')[4];
-  const strip=b('Beech hinge strip'),floor=b('Full-width drawer blade')[4];
+  const strip=b('Beech hinge strip'),floor=b('Left drawer blade')[4];
   const box=(id,name,x,y,x2,y2,note='')=>({id,name,x,y,w:x2-x,h:y2-y,note});
   const drawers=model.parts.filter(part=>/drawer front$/.test(part.name)).map((part,i)=>{
     const [x,y,,x2,y2]=part.bounds,c=p.drawer_fit_clearance;
